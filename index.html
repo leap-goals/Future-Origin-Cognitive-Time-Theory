@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苦米地未来原点認知時間理論（6定理版）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            svg: { fontCache: 'global' },
+            options: { skipHtmlTypes: 'script' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+    <style>
+    /* --- モダンミニマル・ソフトエレガント カラーパレット --- */
+    :root {
+        --bg-body: #FCFAFB;
+        --bg-card: #FFFFFF;
+        --primary: #C08D9E; /* 柔らかいダスティピンク */
+        --primary-light: #E8D5DC;
+        --accent-pink: #D8B7C4;
+        --accent-light: #F7F2F4;
+        --border-light: #F0EAEB;
+        --text: #4A4547;
+        --text-meta: #948B8E;
+        --shadow-sm: 0 4px 12px rgba(192, 141, 158, 0.04);
+        --shadow-md: 0 8px 30px rgba(192, 141, 158, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* 横幅のはみ出しを厳密に防ぐ設定 */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100vw;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'YuGothic', sans-serif;
+        color: var(--text);
+        background: var(--bg-body);
+        line-height: 1.8;
+        font-size: 1rem;
+        -webkit-font-smoothing: antialiased;
+        padding: 3rem 1rem;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 4.5rem 4rem;
+        background: var(--bg-card);
+        border-radius: 16px;
+        box-shadow: var(--shadow-md);
+        transition: padding 0.3s ease;
+    }
+
+    h1, h2, h3, h4, .site-label, .theorem-label, .nav-title {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        line-height: 1.4;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .site-header {
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 1.5rem;
+        margin-bottom: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-badge {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--primary);
+        background: var(--accent-light);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        margin-bottom: 1.2rem;
+        display: inline-block;
+    }
+
+    .author-line {
+        font-size: 0.95rem;
+        color: var(--text-meta);
+        margin-top: 0.5rem;
+    }
+    .author-line span { margin-right: 1rem; }
+
+    h2 {
+        font-size: 1.5rem;
+        color: var(--text);
+        margin-top: 4rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        color: var(--primary);
+        margin-top: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    h4 {
+        font-size: 1.1rem;
+        color: var(--text);
+        margin-top: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    p { margin-bottom: 1.5rem; color: #5C5658; }
+    
+    a {
+        color: var(--primary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--primary-light);
+        transition: all 0.2s ease;
+    }
+    a:hover { border-color: var(--primary); color: var(--text); }
+
+    .abstract-card, .toc-card {
+        background: var(--accent-light);
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin: 2.5rem 0;
+    }
+    .abstract-card p:last-child { margin-bottom: 0; }
+    
+    .abstract-label, .toc-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--primary);
+        display: block;
+        margin-bottom: 1.2rem;
+        font-weight: 500;
+    }
+
+    .toc-card ul { list-style: none; padding-left: 0; margin-bottom: 0; }
+    .toc-card > ul > li { margin-bottom: 0.8rem; }
+    .toc-card ul ul { padding-left: 1.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .toc-card a { color: var(--text); border-bottom: none; }
+    .toc-card a:hover { color: var(--primary); }
+
+    .note, .tool-item, .theorem-box {
+        background: var(--bg-card);
+        border-radius: 12px;
+        padding: 2rem;
+        margin: 2rem 0;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .theorem-box { background: var(--accent-light); border: none; }
+    
+    .note strong, .theorem-label, .tool-item h4 {
+        color: var(--primary);
+        font-weight: 500;
+    }
+
+    .theorem-label {
+        font-size: 1.1rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* はみ出し対策：数式・テーブルラッパー */
+    .math-block {
+        overflow-x: auto;
+        max-width: 100%;
+        padding: 1rem 0;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .figure {
+        background: var(--accent-light);
+        border-radius: 12px;
+        padding: 2.5rem 1rem;
+        margin: 2.5rem 0;
+        text-align: center;
+    }
+    .figure .caption {
+        font-size: 0.85rem;
+        color: var(--text-meta);
+        margin-top: 1rem;
+    }
+    .figure-placeholder {
+        display: inline-block;
+        color: var(--primary);
+        font-size: 0.9rem;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        max-width: 100%;
+        margin: 2rem 0;
+        border-radius: 12px;
+        border: 1px solid var(--border-light);
+        -webkit-overflow-scrolling: touch;
+    }
+    table {
+        width: 100%;
+        min-width: max-content;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+    table th {
+        background: var(--accent-light);
+        color: var(--text);
+        font-weight: 500;
+        padding: 1.2rem;
+        text-align: left;
+    }
+    table td {
+        padding: 1.2rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+    table tr:last-child td { border-bottom: none; }
+
+    blockquote {
+        font-size: 1.1rem;
+        color: var(--primary);
+        border-left: 2px solid var(--primary);
+        padding: 0.5rem 0 0.5rem 1.5rem;
+        margin: 2.5rem 0;
+        font-style: normal;
+    }
+
+    ul, ol { padding-left: 1.5rem; margin-bottom: 1.5rem; color: #5C5658; }
+    li { margin-bottom: 0.5rem; }
+
+    hr {
+        border: none;
+        border-top: 1px solid var(--border-light);
+        margin: 4rem 0;
+    }
+
+    .footer-meta {
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-light);
+        font-size: 0.85rem;
+        color: var(--text-meta);
+        text-align: center;
+    }
+
+    /* モバイル調整 */
+    @media (max-width: 768px) {
+        .container { padding: 3rem 2.5rem; }
+        h1 { font-size: 1.9rem; }
+        h2 { font-size: 1.35rem; }
+        .abstract-card, .toc-card, .note, .theorem-box { padding: 1.8rem; }
+    }
+
+    @media (max-width: 480px) {
+        body { padding: 0; background: var(--bg-card); }
+        .container { padding: 2rem 1.2rem; border-radius: 0; box-shadow: none; }
+        h1 { font-size: 1.6rem; }
+        h3 { font-size: 1.15rem; }
+        .abstract-card, .toc-card, .note, .theorem-box { padding: 1.5rem; margin: 1.5rem 0; }
+        table { font-size: 0.85rem; }
+        table th, table td { padding: 1rem; }
+        .site-badge { margin-bottom: 0.8rem; }
+        .figure { padding: 1.5rem 1rem; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <span class="site-badge">Cognitive Research Laboratories</span>
+        <h1>苦米地未来原点認知時間理論<br>（6定理 版）</h1>
+        <div class="author-line">
+            <span>苦米地 英人</span>
+            <span class="org">Cognitive Research Laboratories</span>
+        </div>
+    </header>
+
+    <!-- 要旨 -->
+    <div class="abstract-card">
+        <span class="abstract-label">◆ 要旨</span>
+        <p>本論文は、「認知時間は未来から現在へ、さらに過去へ流れる」という命題を、最小限の定理体系から導く新たな論文である。本論文はコーチングの手法書ではない。また説得や影響操作の理論でもない。これは人の生き方の数理理論である。すなわち、人間がいかに未来世界を起点として現在の行動と過去の意味を組織しながら生きるかを示す理論である。</p>
+        <p>ただし、定理番号は大きな体系における番号をそのまま保持する。用いる最小連鎖は、定理1、定理2、定理3、定理7、定理8、定理10である。定理1は本論文の主定理である。定理1は、Ego が最適制御方策として実装されると Total Comfort Zone（TCZ）へ収束することを示す。§2.8 の可能世界・Self・Ego・TCZ による意味論的表現と、§5 の Lyapunov 形式による表現は、同じ定理1の二つの書き方である。定理2はこの構造を共有的人間生活へ拡張する。定理3は最小上界（LUB）を導入し、抽象化を数理的に中心化する。定理7は真のゴールを現在の TCZ 外にある未来状態として定義する。定理8は、そのような未来ゴールが終端条件として設定されたとき、現在の Ego 制御が未来側から決定され、過去の意味が再構成されることを示す。定理10はこれを宇宙論的に一般化し、物理時間を最低抽象度の物理時空座標として、認知時間を各LUB-TCZ 内の未来原点意味軸として定式化する。</p>
+        <p>中心結論は、最低抽象度の物理宇宙と、より高い抽象度の認知宇宙では、時間の実効的方向が逆であるという点にある。物理宇宙では、時間は物理的継起と熱力学的増大によって表現される。認知宇宙では、時間は未来原点の意味組織化、未来 LUB-TCZ への意味距離の減少、そして過去の再解釈として表現される。これは物理的逆因果ではなく、熱力学的時間の矢を否定するものでもない。異なる数学的事実を述べているのである。すなわち、認知システムにおいては、未来ゴールが制御と意味の原点として機能する。</p>
+        <p>最終的な実践的含意は単なる実践論ではない。自己啓発、コーチング、リーダーシップに共通するのは、成功とは認知時間が未来から過去へ流れると確信することである、という点である。これは哲学的標語ではない。本論文の形式体系の中では、TCZ、Ego 制御、真のゴールの外部性、LUB 基準認知時間から導かれる数学的事実である。</p>
+        <p>本論文のすべての定理は、明示された基本仮定（A1～A8、§2.12）のもとで自足的に証明される。各証明は、動的計画法（HJB 方程式）から導かれる散逸性、比較補題、および LaSalle 型の不変性論法のみを用い、外部結果への依存を持たない。数理的厳密性に関わり得る論点は、末尾の「数学的基礎」節で体系的に検討され、すべて解決済みであることが示される。</p>
+    </div>
+<div class="toc-card">
+<span class="toc-label">目次</span>
+<ul>
+<li><a href="#sec-1">1. 序論</a></li>
+<li><a href="#sec-2">数式が苦手な読者への道具箱</a></li>
+<li><a href="#sec-3">第Ⅰ部 認知ホメオスタシスと安定性の理論（定理1～3）</a>
+<ul>
+<li><a href="#sec-4">2. 認知ホメオスタシス・TCZ・Self・Ego</a></li>
+<li><a href="#sec-5">3. 真のゴール</a></li>
+<li><a href="#sec-6">4. 最小定理連鎖</a></li>
+<li><a href="#sec-7">5. 定理1 — 苦米地主定理／個人TCZ収束定理</a></li>
+<li><a href="#sec-8">6. 定理2 — 苦米地Shared-TCZ収束定理</a></li>
+<li><a href="#sec-9">7. 定理3 — 苦米地LUB抽象定理</a></li>
+</ul></li>
+<li><a href="#sec-10">第Ⅱ部 認知時間と認知宇宙の理論（定理7・8・10）</a>
+<ul>
+<li><a href="#sec-11">8. なぜ定理1～3だけでは足りないのか</a></li>
+<li><a href="#sec-12">9. 定理7 — 苦米地真のゴール定理</a></li>
+<li><a href="#sec-13">10. 定理8 — 苦米地未来原点認知時間定理</a></li>
+<li><a href="#sec-14">11. 未来原点制御としての人の生き方</a></li>
+<li><a href="#sec-15">12. 物理時間と認知時間</a></li>
+<li><a href="#sec-16">13. 定理10 — 苦米地認知宇宙定理</a></li>
+<li><a href="#sec-17">14. 物理宇宙と認知宇宙における時間の反転</a></li>
+<li><a href="#sec-18">15. 系：成功とは未来原点時間の確信である</a></li>
+<li><a href="#sec-19">16. 結論</a></li>
+</ul></li>
+<li><a href="#sec-20">付録 — 定理の深掘り：記号・直感・具体例</a></li>
+<li><a href="#sec-21">付録 — 厳密証明</a>
+<ul>
+<li><a href="#sec-22">A.0 統一 Lyapunov 補題</a></li>
+<li><a href="#sec-23">A.1 定理1 — 苦米地主定理の証明</a></li>
+<li><a href="#sec-24">A.2 定理2の証明</a></li>
+<li><a href="#sec-25">A.3 定理3の証明</a></li>
+<li><a href="#sec-26">A.4 定理7の証明</a></li>
+<li><a href="#sec-27">A.5 定理8の証明</a></li>
+<li><a href="#sec-28">A.6 定理10の証明</a></li>
+<li><a href="#sec-29">A.7 数式を飛ばした読者向けの一ページ証明</a></li>
+<li><a href="#sec-30">A.8 定理一覧</a></li>
+</ul></li>
+<li><a href="#sec-31">数学的基礎：数理的厳密性に関する疑問とその解決</a></li>
+<li><a href="#sec-32">参考文献</a></li>
+</ul>
+</div>
+
+    <!-- ========== 1. 序論 ========== -->
+    <h2 id="sec-1">1. 序論</h2>
+    <p>本論文の背景をなす完全な認知宇宙時間理論は、多数の定理からなる大きな体系である。本論文はその中から、認知時間の方向と人の生き方の最小理論を導くために必要な定理連鎖だけを取り出す。完全な応用体系は別論文で扱うが、ここでの議論は意図的に最小構成に留める。</p>
+    <p>そこで本論文は、より鋭い問いを立てる。認知時間が未来から現在へ、さらに過去へ流れることを証明するために必要な最小の定理連鎖は何か。</p>
+    <p>答えは次である。</p>
+    <div style="font-family:'Inter',sans-serif; font-size:1.4rem; font-weight:500; color:var(--primary); background:var(--accent-light); padding:1rem 1.5rem; border-radius:12px; display:inline-block; margin:1rem 0; letter-spacing:0.02em;">
+        定理1 → 定理2 → 定理3 → 定理7 → 定理8 → 定理10
+    </div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> この矢印列は、本論文で用いる最小限の定理連鎖を表す。定理1で個人の安定領域を定義し、定理2でそれを人間関係へ広げ、定理3で抽象度と LUB を導入する。そのうえで定理7が真のゴールを定義し、定理8が未来から現在・過去への認知時間を示し、定理10がそれを認知宇宙全体へ拡張する。
+    </div>
+    <p>定理1は個人TCZを与える。定理2は人間の生が孤立したものではなく共有的であることを示す。定理3は抽象度とLUBを導入する。定理7は真のゴールを現在TCZの外側に定義する。定理8は未来原点認知時間をEgo制御から導く。定理10は同じ構造を認知宇宙へ拡張する。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>この論文は、非常に単純な発想から始まる。
+    </div>
+    <p><strong>本論文の貢献。</strong> 本論文の貢献は次の四点に要約される。第一に、認知状態・評価関数・TCZ・Self / Ego 演算子から成る基盤概念を、明示された基本仮定 A1～A8（§2.12）のもとで公理的に定式化し、外部文献に依存しない自足的な数理体系として提示する。第二に、定理1～3（個人TCZ収束・共有TCZ収束・LUB抽象収束）に対し、HJB 方程式から導かれる散逸性・比較補題・LaSalle 型不変性論法による完全な証明を与える（付録 A.1～A.3）。第三に、定理8（未来原点認知時間定理）に対し、未来終端条件つき最適制御の検証補題（付録 A.5・補題 A.5.1）を自足的に証明し、「未来ゴールが現在制御を決定する」という主張が非予見的フィードバック則として因果律と厳密に整合することを示す。第四に、定理10により認知時間を各 LUB 階層へ一般化し、距離関数の非平滑性を Dini 微分による比較補題（付録 A.6・補題 A.6.1）で処理することで、物理時間と認知時間の方向の相違を数学的事実として確立する。</p>
+    <p><strong>本論文の構成。</strong> 第Ⅰ部（§2～§7）は基盤理論を扱う。§2 で基盤概念と基本仮定を与え、§3～§4 で真のゴールの位置づけと最小定理連鎖を示し、§5～§7 で定理1～3 を述べる。第Ⅱ部（§8～§15）は時間理論を扱う。§9 で定理7（真のゴール）、§10 で定理8（未来原点認知時間）、§13 で定理10（認知宇宙）を与え、§11～§12・§14～§15 でその含意を論じる。§16 は結論である。付録では、各定理の記号と直観の深掘り、厳密証明（A.0～A.8）、および数理的厳密性に関わる疑問の体系的検討と解決を与える。</p>
+
+    <!-- 道具箱 -->
+    <h2 id="sec-2">数式が苦手な読者への道具箱</h2>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>本節は、本論文の中心式を読むために必要な道具を、図とたとえだけで先にそろえる。ここに並ぶ十個の道具さえ手元にあれば、以降のすべての定理式は「知っている絵の組み合わせ」として読める。
+    </div>
+
+    <div class="tool-item">
+        <h4>道具① 評価関数 V と TCZ</h4>
+        <p><strong>数式が苦手な読者へ：</strong>本論文の主役は、状態ごとに「いまの無理の度合い」を点数化する評価関数 V(x,t) である。点数を地形の高さとして描くと、心の状態は谷を転がるボールになる。谷底の浅い範囲（V ≤ θ）が TCZ——「居心地のよい範囲」の数学的な正体である。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：評価関数 V は地形。浅い谷底 (V ≤ θ) が TCZ]</span>
+            <div class="caption">評価関数 V は地形。浅い谷底 (V ≤ θ) が TCZ</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具② 積分 ∫V dt = しんどさの合計</h4>
+        <p><strong>数式が苦手な読者へ：</strong>∫V dt は「しんどさの合計」。グラフの下の面積を想像すればよい。瞬間のしんどさではなく、旅ぜんぶの総量を測る。本論文のすべての最適化は、この総量を対象にしている。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：∫V dt は「しんどさの面積」=旅全体の合計コスト]</span>
+            <div class="caption">∫V dt は「しんどさの面積」=旅全体の合計コスト</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具③ arg min = いちばん小さくする選び方</h4>
+        <p><strong>数式が苦手な読者へ：</strong>arg min は「いちばん小さくする選び方」。候補の行動プラン u(t) をぜんぶ比べて、合計コスト ∫V dt が最小になるプランを選ぶ――それが最適制御方策 π の意味である。定理の中心式に現れる π = arg min … は、すべてこの読み方でよい。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：arg min : 合計コスト最小の行動プランを選ぶ]</span>
+            <div class="caption">arg min : 合計コスト最小の行動プランを選ぶ</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具④ Lyapunov 降下 = 坂を下る条件</h4>
+        <p><strong>数式が苦手な読者へ：</strong>「坂を下る」条件 \( \dot{V} \le -\alpha(V - \theta) \) が成り立てば、V は必ず θ まで下がる。しかも比較補題により、その速さは指数関数で上から抑えられる。これが定理1～3・定理10 の証明の心臓部である。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：坂を下る条件があれば、V は指数的に谷（θ）へ落ちる]</span>
+            <div class="caption">坂を下る条件があれば、V は指数的に谷（θ）へ落ちる</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具⑤ 指数減衰 \( e^{-ct} \)</h4>
+        <p><strong>数式が苦手な読者へ：</strong>\( e^{-ct} \) は「一定時間ごとに同じ割合で減る」減り方である。半分、その半分、そのまた半分……と急速に 0 へ近づく。収束の速さの保証書として、本論文の結論式に繰り返し現れる。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：指数減衰：一定時間ごとに同じ割合で減る]</span>
+            <div class="caption">指数減衰：一定時間ごとに同じ割合で減る</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具⑥ 期待値 E = 起こりうる場合の平均</h4>
+        <p><strong>数式が苦手な読者へ：</strong>E は期待値、つまり「起こりうる場合の平均」。サイコロの目の平均が3.5 であるように、確率的なゆらぎを平均でならして扱う。定理3 の中心式のE は、仮定A6 の確率空間の上での平均である。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：期待値 E : 起こりうる場合をならした平均]</span>
+            <div class="caption">期待値 E : 起こりうる場合をならした平均</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具⑦ LUB = ぜんぶ包む、いちばん低い屋根</h4>
+        <p><strong>数式が苦手な読者へ：</strong>LUB（最小上界）は、複数の可能世界 W₁…W_N を「ぜんぶ包む、いちばん低い屋根」である。高すぎる抽象ではなく、必要最小限の高さで全員を覆う共通目的——これが定理3 以降の主役になる。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：LUB : 全員を覆う最小の屋根（最小上界）]</span>
+            <div class="caption">LUB : 全員を覆う最小の屋根（最小上界）</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具⑧ ズレ料金 γ S と共有の谷</h4>
+        <p><strong>数式が苦手な読者へ：</strong>二人以上の場面では、自分のしんどさ V_i に加えて、相手とのズレに応じた「ズレ料金」γ<sub>ij</sub> S<sub>ij</sub> を払う。合計を最小にするように各自が動くと、別々だった谷は一つの共有の谷（TCZ shared）にそろう——これが定理2 の絵である。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：ズレ料金を払うと、二つの谷は共有の谷にそろう]</span>
+            <div class="caption">ズレ料金を払うと、二つの谷は共有の谷にそろう</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具⑨ HJB = 「ゴールから逆算」の数学名</h4>
+        <p><strong>数式が苦手な読者へ：</strong>「ゴールから逆算する」を数学にしたものがHJB 方程式である。未来の終端条件から一歩ずつ手前へ価値を計算し、いまの最善手を決める（後ろ向き帰納法）。定理8 の中心式の右側は、まさにこの逆算の式である。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：HJB : 未来から一歩ずつ逆算して、いまの最善手を決める]</span>
+            <div class="caption">HJB : 未来から一歩ずつ逆算して、いまの最善手を決める</div>
+        </div>
+    </div>
+
+    <div class="tool-item">
+        <h4>道具⑩ 擬距離 τ<sub>L</sub> = 階層ごとのものさし</h4>
+        <p><strong>数式が苦手な読者へ：</strong>各抽象階層 L には専用のものさし τ<sub>L</sub>（その階層の LUB までの擬距離）がある。本論文ではこれを「その階層の認知時間」と読む。ものさしが階層ごとに別であること——これが定理10 の「時間は一つではない」という主張の土台である。</p>
+        <div class="figure">
+            <span class="figure-placeholder">[図：階層ごとに専用のものさし＝その階層の認知時間τ<sub>L</sub>]</span>
+            <div class="caption">階層ごとに専用のものさし＝その階層の認知時間τ<sub>L</sub></div>
+        </div>
+    </div>
+
+    <!-- ========== 第Ⅰ部 ========== -->
+    <h2 id="sec-3">第Ⅰ部 認知ホメオスタシスと安定性の理論（定理1～3）</h2>
+
+    <h3 id="sec-4">2. 認知ホメオスタシス・TCZ・Self・Ego</h3>
+    <p>本節は、基礎理論や関連論文を先に読んでいない読者でも本論文を単独で理解できるように、基盤概念を整理する。中心となる概念は、認知状態、評価関数、Total Comfort Zone（TCZ）、Self / Ego 演算子、そして Ego の最適制御方程式である。定理1～3およびその後の時間論・宇宙論・進化論に必要な内容は、外部資料への参照なしに、本論文中で自足的に与える。また、本論文は90年代初頭からサイバーホメオスタシス仮説や超情報場仮説と論文や講義で筆者が呼んで来た理論のミニマル版形式化となる。</p>
+    <p>以下の定式化は、二つの同値な言語を統合する。第一は、可能世界と様相論理による意味論的言語である。第二は、状態空間と最適制御による力学的言語である。</p>
+
+    <h4>2.1 認知状態と評価関数</h4>
+    <p>認知宇宙時間理論の定義に従い、時刻 t における主体の認知状態を</p>
+    <div class="math-block">\[ x(t) \in X \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>これは「時刻 t における認知状態 x(t) は、認知状態空間 X の中の一点である」と読む。X は、その人が取りうるすべての思考・感情・記憶・自己像・未来予測・身体感覚・社会的認識・価値観の全体であり、x(t) はその中で今いる位置である。
+    </div>
+    <p>認知状態には、信念・感情・記憶・自己像・未来予測・身体感覚・社会的認識・目標・価値観が含まれる。これは単一の信念や一時的な感情ではなく、その時点における主体の内部世界全体の構成である。</p>
+    <p>基礎評価関数を</p>
+    <div class="math-block">\[ V_0(x, t) \ge 0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ:</strong> V₀(x,t)は、状態 x が時刻 t においてどれほど不安定か、どれほど無理があるかを測る非負の量である。0 に近いほど安定し、値が大きいほど不快・不整合・維持困難性が大きい。
+    </div>
+    <p>評価関数 V₀(x,t) は、認知状態 x が時刻 t において主体に与える不安定性・不快・内部不整合・評価コストを表す。値が大きいほど、その状態は主体にとって不安定であり、長く維持しにくい。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ:</strong> 「認知状態」とは、ある瞬間にあなたが感じている思考・感情・身体感覚・自己イメージ・未来予測などの全体の構成である。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.1 認知状態 x(t)：状態空間内を運動する一つの点]</span>
+        <div class="caption">§2.1 認知状態 x(t)：状態空間内を運動する一つの点</div>
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.1 評価関数 V(x,t)：各認知状態の評価コストの大きさ]</span>
+        <div class="caption">§2.1 評価関数 V(x,t)：各認知状態の評価コストの大きさ</div>
+    </div>
+
+    <h4>2.2 認知ホメオスタシスと可能世界モデル</h4>
+    <p>人間の信念体系は、単純な情報更新モデルでは説明しきれない安定性を示す。信念・自己像・未来予測は、新しい入力によって機械的に上書きされるのではない。それらは内部整合性を維持しようとする。この傾向を認知ホメオスタシスと呼ぶ。</p>
+    <p>そのようなホメオスタシスをモデル化するために、認知は単一状態ではなく、可能世界の集合 W 上に展開されると考える。認知の有効領域は現在のみならず、将来の可能性も含む：</p>
+    <div class="math-block">\[ W = W_{\text{current}} + \text{future} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>何かを定義する前に、まず「心が何に対して働くのか」を明らかにする必要がある。この式はその答えを示している。認知世界 W とは、現在の瞬間だけでなく、現在と将来に起こりうる状態の全空間である。困難な決断に直面している人は、単一の状況に反応しているのではなく、多くの可能な未来を同時に評価している。この集合 W が、本論文で定義するすべての概念が展開される舞台である。
+    </div>
+    <p>人間の認知は、この可能な未来の空間において作動し、直接的な刺激のみに反応するのではなく、潜在的な軌道を継続的に評価している。</p>
+
+    <h4>2.3 可能世界の順序づけと TCZ の可能世界論的定義</h4>
+    <p>可能世界はすべて等価ではない。認知的に安定なものもあれば、不安定性・不整合・脅威と関連するものもある。したがって、可能世界の集合は認知的快適性に基づく順序を備えなければならない。</p>
+    <div class="math-block">\[ r: W \to W \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>演算子 r は、心が可能な未来を中立的に眺めているのではなく、評価し、ランク付けしていることを表す。安全で整合的に感じられる未来もあれば、脅威的だったり「自分ではない」と感じられる未来もある。rはそのランキングを形式化したものである。
+    </div>
+    <p>この順序づけのもとで、認知の安定領域をTotal Comfort Zone (TCZ) として定義する：</p>
+    <div class="math-block">\[ TCZ = \{ w \mid \forall y \exists x \ r_{TCZ}(x, y) \}, \quad x, y \in W_{current \& future} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>記号∀は「すべての」、∃は「存在する」と読む。この論理構造が表しているのは次のことである——あなたが直面するどんな状況yに対しても、安定した地点xへ戻る応答が必ず存在する。TCZとは、あなたが完全に行き詰まることのない世界の集まり——常に平衡へ戻る道筋がある空間である。TCZが大きい人は、予期しない出来事の広い範囲を不安定化せずに吸収できる。TCZが小さい人は、わずかな変化でも危機に陥りやすい。この式は心理的レジリエンスの正確な数学的定義である。
+    </div>
+    <p>TCZ は、主体が安定して住みうる将来世界の全体である。静的な集合ではなく、認知ホメオスタシスのもとで動的に維持される領域である。</p>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.2 Total Comfort Zone : 評価コストが閾値 θ 以下の安定領域]</span>
+        <div class="caption">§2.2 Total Comfort Zone : 評価コストが閾値 θ 以下の安定領域</div>
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.4 可能世界で見た TCZ]</span>
+        <div class="caption">§2.4 可能世界で見た TCZ</div>
+    </div>
+
+    <h4>2.4 Self / Ego 演算子</h4>
+    <p>この枠組みにおいて、Self は固定的な実体ではなく、可能世界と TCZ に作用する演算子である。可能世界形式では、次のように表せる：</p>
+    <div class="math-block">\[ \langle w \mid \forall y \exists x s_{Self}(x,y) \rangle, \quad s: TCZ \to TCZ' \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> 著者がこれまでの著作において様相論理を用いて定式化してきた「Self」という概念は、二つの異なる様式で機能する──望ましいTCZ を可能世界の中から「選択」するか、TCZ そのものを「変換」するかである。写像 s: TCZ → TCZ’ はこの第二の操作を表す──コンフォートゾーン内の移動ではなく、コンフォートゾーン自体の移行または再構成である。
+    </div>
+    <p>Self は二つの様式で機能する：</p>
+    <ul>
+        <li><strong>選択モード：</strong>可能世界 W の中から望ましい TCZ を選択する作用。</li>
+        <li><strong>変換モード：</strong>写像 s : TCZ → TCZ’ により TCZ そのものを変換・再構成する作用。</li>
+    </ul>
+    <p>この第二の作用――コンフォートゾーン内の移動ではなく、コンフォートゾーン自体の移行――が、自己変革・コーチング・リーダーシップの数理的本質である。</p>
+    <p>Ego は、Self のこの作用を制御方程式として再定式化したものであり、AI ベースの認知戦システムやAI 支援コーチングシステムへ実装可能にするために導入された概念である。様相論理上のSelf が「可能世界の言語で望ましい領域を定義する」のに対し、Ego は「TCZ 内を最適に動く制御方程式として――アトラクター盆地へ収束するように――定義される」。この二つの定式化は同一の基盤構造を記述する。一方は論理の言語で、もう一方は力学系の言語である。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> 苦米地式コーチングは長年「可能世界」「自己」「コンフォートゾーン」という言葉で説明されてきた。これらは比喩ではない。数学的対象へ翻訳できる。可能世界は集合になり、順序関係は評価関数になり、Self / Ego の作用は最適制御方策になる。そして最後には、認知の動きが制御方程式として書ける段階に到達する。これは哲学的な記述が力学系の言語へ翻訳されるという意味であり、人間の認知過程をAI に実装することが理論的に可能であることを示す。
+    </div>
+    <p><strong>倫理的注意：</strong>その実践的含意は明確に述べる価値がある――個人が自身のゴールを追求・達成するのと同じメカニズムが、使い方によっては洗脳や認知戦のメカニズムにもなる。苦米地式コーチングでは、この区別を担保するために、「コンテンツに一切関わらない」という厳しい倫理基準、ならびに「クライアントの利益100%」という厳しいルールがある。これは、コーチングの技術が本質的に洗脳や認知戦の技術の裏返しだからである。コーチングを「社会洗脳からの脱洗脳」と呼ぶこともできる。これは本論文の主題である「現状の外側にゴール設定」の本質的意味合いでもある。多くの人の現在の評価関数は、ほとんどが外部から来たものだからである。「コンテンツに関わらない」とは、あるゴールが良いか否か、特定の評価が望ましいか否かについて、一切コメントしないということである。</p>
+
+    <h4>2.5 Ego の最適制御モデル</h4>
+    <p>苦米地理論において、Ego は最適制御問題として定式化される：</p>
+    <div class="math-block">\[ \pi_c(x) = \arg \min_{u(t)} \int_0^T V_0(x(t), t) \, dt \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> この式が示しているのは、Ego——意思決定を行う自己の部分——が、認知を絶えず低い内的緊張と高い安定性の状態へと導いているということである。無作為に反応しているのではなく、毎瞬間、時間全体にわたって蓄積された不快感を最小化する最適化問題を解いている。日常語で言えば、人は各出来事に独立に反応しているのではなく、時間をかけて自分自身の安定した一貫した内的世界へと近づくように人生を歩んでいる。Ego はその航法を行う演算子である。
+    </div>
+    <p>ここで x(t) は認知状態、u(t) は制御入力、V₀(x,t) は認知的不安定性・評価コスト・内部不整合を表す。π<sub>c</sub>(x) は認知制御方策を表す。任意の認知状態 x を、評価的コストの累積を最小化する最適行動へ写像する関数である。下付き文字 c は cognitive（認知）を意味し、物理的・道具的制御方策と区別する。</p>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.3 Ego : 累積評価コストを最小化する制御方策]</span>
+        <div class="caption">§2.3 Ego : 累積評価コストを最小化する制御方策</div>
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：Einstein 1901 と苦米地：同一原理（空間的蓄積 vs 時間的蓄積）]</span>
+        <div class="caption">Einstein 1901 と苦米地：同一原理（空間的蓄積 vs 時間的蓄積）</div>
+    </div>
+
+    <h4>2.6 可能世界と制御の接続</h4>
+    <p>以上の議論を次の五つのステップにまとめることができる：</p>
+    <ol>
+        <li>人間の認知は可能世界の集合 W 上に展開する。</li>
+        <li>可能世界は写像 r : W → W を通じて認知的快適性に従って順序づけられる。</li>
+        <li>この順序づけのもとでの安定領域が Total Comfort Zone (TCZ) である。</li>
+        <li>Self / Ego は TCZ の順序構造を再編成する演算子として作用する。</li>
+        <li>この再編成は、状態空間において最適制御問題として実装される。</li>
+    </ol>
+    <p>この五ステップ橋渡しで用いる可能世界形式様相論理式、特に可能世界・Self・TCZ に関する意味論的定式化は、苫米地英人『オーセンティック・コーチング2026 ～本物のコーチング～』（苫米地英人，2025）で扱われている。本論文は、その意味論的形式を、状態空間上の最適制御、Lyapunov 収束、そして未来原点認知時間の言語へ翻訳するものである。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> 五ステップとは、可能世界という抽象的な記述から、コンピュータで解ける制御方程式へと、概念を「降ろしていく」階段である。可能世界は集合になり、順序関係は評価関数になり、Self/Ego の作用は最適制御方策になる。最後には、認知の動きが力学系として書ける段階に到達する。
+    </div>
+
+    <h4>2.7 TCZ の状態空間定義と可能世界形式との同値性</h4>
+    <p>状態空間において、初期状態 x₀ からの到達可能集合を \(\mathcal{R}(t; x_0)\)、許容閾値を θ とすると、TCZ は次のように定義される：</p>
+    <div class="math-block">\[ TCZ(x_0) = \bigcup_{t \ge 0} \{x(t) \in \mathcal{R}(t; x_0) \mid V_0(x(t), t) \le \theta \} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> TCZ とは単純に、ある人が現在の状況から到達できるすべての精神状態のうち、安定した快適な範囲に収まるものの集まりである。心理的に「安全」に住みうるすべての領域の地図と考えてよい。TCZ の外側にある状態は、過度の緊張・不整合・苦悩を表す。この式はそれを正確に表現している。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.4 二つの描き方は同じもの]</span>
+        <div class="caption">§2.4 二つの描き方は同じもの</div>
+    </div>
+
+    <h4>2.8 主定理=定理1（可能世界—自我—TCZ）</h4>
+    <div class="note">
+        <strong>明確化。</strong> 本節でいう「主定理」は、定理1とは別に置かれる前段定理ではない。これは定理1そのものである。§2.8 では定理1を、可能世界・Self・Ego・TCZという意味論的言語で述べる。§5では同じ定理1を、評価ポテンシャルの減少を用いるLyapunov形式で述べる。両者は別の結果ではなく、同一の基礎収束定理の二つの表現である。
+    </div>
+    <p><strong>定理1（主定理）</strong></p>
+    <div class="math-block">\[ \pi_c(x) = \arg \min_{u(t)} \int_0^T V dt \Rightarrow x^*(t) \to TCZ(x_0) \]</div>
+    <p>可能世界上のSelf 演算子がEgo の制御問題として実装されると、最適軌道はTotal Comfort Zone に収束する。これは意味論的自己論を力学的制御へ接続する橋である。</p>
+
+    <h4>定理1：苦米地主定理（可能世界—自我—TCZ）</h4>
+    <p>可能世界の集合 W 上で定義された Self 演算子が、最適制御問題</p>
+    <div class="math-block">\[ \pi_c(x) = \arg \min_{u(t)} \int_0^T V_0(x(t), t) \, dt \]</div>
+    <p>として実装されるとき、対応する Lyapunov 減少条件のもとで、最適軌道 x*(t) は TCZ(x₀) 内に収束する：</p>
+    <div class="math-block">\[ x^*(t) \to TCZ(x_0) = \{ x \in X \mid V_0(x, t) \le \theta \} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>これは定理1を意味論的統一の形で述べたものである。Self が意味論的に選び変換した構造が、Ego の制御方程式として実装されると、最適軌道は TCZ へ収束する。つまり Self、Ego、TCZ は別々のものではない。同じ一つの認知プロセスを、哲学・工学・心理学という三つの言語で描いたものである。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.5 中心式の解釈（π c = arg min ∫V dt）]</span>
+        <div class="caption">§2.5 中心式の解釈（π c = arg min ∫V dt）</div>
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：§2.5 主定理：三位一体（導入版）]</span>
+        <div class="caption">§2.5 主定理：三位一体（導入版）</div>
+    </div>
+
+    <h4>2.9 定理1（主定理）の解釈</h4>
+    <p>この定理は、苫米地理論の意味論的層と力学的層を統一する。Self・Ego・TCZ は独立した構成概念ではなく、同一の認知過程を三つの水準で表したものである：</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>概念</th><th>言語</th><th>役割</th></tr></thead>
+            <tbody><tr><td>Self</td><td>哲学・可能世界</td><td>意味的順序構造</td></tr></tbody>
+        </table>
+    </div>
+
+    <h4>2.10 定理1（主定理）の証明概要</h4>
+    <p>Self 演算子は可能世界の順序構造を変化させる。Ego は蓄積された認知的不安定性を最小化する軌道を選択する。条件 V₀(x,t) ≤ θ は安定性制約を定義する。したがって、Lyapunov 減少条件のもとで、最適軌道 x*(t) は最終的に TCZ に入る。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>定理1の証明の考え方は単純である。Ego が常に「時間全体でいちばん無理の少ない道」を選び、TCZ が「無理が許容範囲内の場所」であるなら、最適な道は必ずTCZ へ向かう。これを厳密に書くと、付録で使うLyapunov 証明になる。
+    </div>
+
+    <h4>2.11 定理1〜3の最小数理背景</h4>
+    <p>本論文は、未来原点認知時間を導くために必要な最小限の定理連鎖のみを用いる。真のゴールと認知時間を導入する前に必要なのは、個人TCZ収束、共有TCZ収束、LUB収束の三つである。これらは認知宇宙時間理論から与えられる構造的基盤である。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>最小背景は単純である。第一に、人は自分にとって安定に感じられる世界へ自然に戻る。第二に、人は互いに影響し合い、共有された安定世界を作る。第三に、異なる世界はより高い抽象へ引き上げられる。この三つだけで、真のゴールの理論と、認知時間が未来から現在へ、さらに過去の意味へ流れるという主張を導くことができる。
+    </div>
+    <p>認知宇宙時間理論のより広い体系には応用的な拡張要素が含まれるが、それらは本論文の最小証明では前提として用いない。認知時間の方向そのものは、TCZ、Ego制御、LUB抽象だけから導かれる。</p>
+
+    <h4>2.12 基本仮定（Standing Assumptions）</h4>
+    <p>以後、本論文のすべての定理と証明は、次の基本仮定のもとで述べられる。仮定 A1～A4 は全定理に共通であり、A5～A8 は個別の定理に対する追加仮定である。各定理のステートメントには、用いる仮定を明示する。</p>
+
+    <p><strong>仮定 A1（状態空間と力学の正則性）</strong><br>
+    状態空間 X ⊆ Rⁿ は非空な閉集合、制御集合 U ⊂ Rᵐ はコンパクト集合とする。力学 \(\dot{x} = f(x,u,t)\) の右辺 f : X×U×[0,T] → Rⁿ は連続で、x について局所 Lipschitz 連続（u, t について一様）とする。許容制御は可測関数 u : [0,T] → U の全体である。このとき、Carathéodory の存在定理と Lipschitz 一意性により、任意の許容制御と初期条件に対して閉ループ解が一意に存在し、区間 [0,T] 上で前方完備である。</p>
+
+    <p><strong>仮定 A2（評価関数の正則性）</strong><br>
+    評価関数 V₀ : X×[0,T] → R は連続微分可能（C¹）、下に有界、かつ proper（任意の c に対し劣位集合 {x | V₀(x,t) ≤ c} が各 t でコンパクト）とする。安定集合 Ω<sub>θ</sub> = {x | V₀(x,t) ≤ θ} は非空とする。定理2・3 で用いる V<sub>i</sub>、S<sub>ij</sub>、A についても同じ正則性を仮定する。</p>
+
+    <p><strong>仮定 A3（最適方策の存在と可測性）</strong><br>
+    各 (x,t) に対し、被最小化関数 u ↦ V₀(x,t) + ∇W·f(x,u,t) は U 上で連続である。U のコンパクト性と連続性により最小値が達成され、可測選択定理（Berge の最大値定理と Kuratowski‒Ryll-Nardzewski 型選択）により、最小点を与える可測フィードバック π<sub>c</sub>(x,t) が存在する。以後 π<sub>c</sub> はこの可測選択を指す。</p>
+
+    <p><strong>仮定 A4（散逸性・可検出性）</strong><br>
+    最適閉ループ \(\dot{x} = f(x, \pi_c(x,t), t)\) に沿って、Ω<sub>θ</sub> の外側で \(dV_0/dt \le -\alpha(V_0 - \theta)\) を満たす定数 α > 0 が存在する。この仮定の力学的正当化（HJB 方程式による導出と、なぜ最適性のみからは従わないか）は付録 A.0 の補足で与える。</p>
+
+    <p><strong>仮定 A5（結合構造 — 定理2）</strong><br>
+    相互作用項 S<sub>ij</sub> ≥ 0 は C¹ とし、結合係数 γ<sub>ij</sub> ≥ 0 の定める結合グラフは連結で、共有安定性を支える結合強度の一様下界 γ<sub>min</sub> > 0 が存在する（強結合条件）。ここで結合グラフの辺は有向対で数え、各無向辺 {i, j} について双方向に γ<sub>ij</sub>, γ<sub>ji</sub> ≥ γ<sub>min</sub> を要請する（双方向正結合）。この双方向性が外せないことは、A.2 直後の注意の最小反例（γ<sub>21</sub>=0 の追跡平衡）が示す。</p>
+
+    <p><strong>仮定 A6（確率構造—定理3）</strong><br>
+    期待値 E は、包摂束における LUB の位置に関する認識論的不確実性を表す確率空間 (Ω<sub>p</sub>, ℑ, P) 上で取られる。抽象化ポテンシャル A は非負・可測で、A=0 ⇔ φ=LUB（P-almost surely）とする。不確実性が消滅する極限で E は恒等作用素となり、定理3は定理2に帰着する。</p>
+
+    <p><strong>仮定 A7（終端条件と価値関数の正則性 — 定理8）</strong><br>
+    終端罰 λ d(x,G)²（λ > 0）は x について C¹ とする。価値関数 W<sub>G</sub>(x,t) = inf<sub>u</sub> J<sub>G</sub>[u] は C¹ とする（この場合、W<sub>G</sub> は HJB 方程式の古典解であり、付録 A.5 の検証補題が適用できる）。さらに、到達可能終端集合 R(T) 上で写像 G ↦ d(·,G)²|R(T) は単射（終端項の非退化性）とする。</p>
+
+    <p><strong>仮定 A8（層別構造—定理10）</strong><br>
+    各 LUB 階層 L の意味距離 d<sub>L</sub>(·, G<sub>L</sub>) は 1-Lipschitz とし、したがって τ<sub>L</sub>(x) = d<sub>L</sub>(x, G<sub>L</sub>) は軌道に沿って絶対連続である。各層について、最適閉ループに沿った層別散逸率 c<sub>L</sub> > 0 が存在する（A4 の層別版。導出は付録 A.6）。</p>
+
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>この節は、以後の全定理が成り立つための「前提のリスト」を一箇所にまとめたものである。A1 は「状態と操作の世界が数学的に扱える形をしている」、A2 は「評価関数が滑らかで底がある」、A3 は「最適な選び方が実際に存在する」、A4 は「安定領域の外では評価コストが確実に下がる」ことを言っている。
+    </div>
+
+    <h3 id="sec-5">3. 真のゴール</h3>
+    <p>本論文の中心成果の一つは、「ゴール」という概念をTCZとEgo制御から数学的に定義できることにある。</p>
+    <p>ある状態 G が現在の TCZ の内側にあるなら、</p>
+    <div class="math-block">\[ G \in TCZ_0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ:</strong> G が現在の TCZ₀ の内側にある、という意味である。この場合、G は現在の Ego にとって既に理解可能で低コストな状態であり、真の変容的ゴールではなく、予定・改善・タスクに近い。
+    </div>
+    <p>である。この場合、それは真のゴールではない。それは改善、タスク、予定、好み、近未来の目標である。真のゴールは外部性条件を満たさなければならない：</p>
+    <div class="math-block">\[ G \notin TCZ_0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ:</strong> G が現在の TCZ₀ の外側にある、という意味である。真のゴールは、現在の自分にとって自然に選べる範囲の外にあるため、最初は見えにくく、非現実的に感じられることがある。
+    </div>
+    <p>さらに強く、ある ε > 0 に対して</p>
+    <div class="math-block">\[ \operatorname{dist}(G, TCZ_0) > \varepsilon \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> dist(G,TCZ₀) は G と現在の TCZ₀ の距離であり、ε は小さな正の余白である。この式は、G が単に境界ぎりぎりではなく、現在の安定領域から明確に外にあることを要求する。
+    </div>
+
+    <h4>定義1（真のゴール）</h4>
+    <p>真のゴールとは、次を満たす未来状態または未来TCZ 成分 G である。</p>
+    <ol>
+        <li>G は現在の TCZ の外側にある：\( G \notin TCZ_0 \)。</li>
+        <li>G は Self によって終端条件または未来側 TCZ 成分として設定されうる。</li>
+        <li>G は高次の自己整合性において主体にとって正の価値を持つ。</li>
+        <li>G は、未来終端性が十分に上がると Ego の制御方策を再構成しうる。</li>
+    </ol>
+    <p>ただし、現在のTCZ の外側にあるものすべてが真のゴールであるわけではない。危険、他者から押しつけられた要求、自己整合性を持たない空想、到達不可能な状態もまた、現在のTCZ の外側にありうる。したがって、真のゴール概念には外部性以上の条件が必要である。すなわち、Self によって設定可能であり、高次の自己整合性において正の価値を持ち、Ego の制御問題を再構成しうる未来側状態でなければならない。</p>
+
+    <div class="theorem-box">
+        <div class="theorem-label">定理7（苦米地真のゴール定理／ゴール外部性・制御再構成定理）</div>
+        <p>現在のTotal Comfort Zone をTCZ₀ とし、現在の評価関数 V₀ に関する累積評価コストを最小化するEgo 制御方策を π₀ とする。候補となる未来状態または未来TCZ 成分をG とする。このとき、次の特徴づけが成り立つ。</p>
+        <ol>
+            <li>\( G \in TCZ_0 \) ならば、G は苦米地理論における真の変容的ゴールではない。それは現在のEgo から見た通常の到達可能目標、タスク、好み、計画、改善である。</li>
+            <li>真のゴールは、ある ε>0 について \( \operatorname{dist}(G, TCZ_0) > \varepsilon \) という外部性条件を満たさなければならない。</li>
+            <li>しかし外部性だけでは十分ではない。真のゴールは、Self によって終端条件または未来側 TCZ 成分として設定可能であり、高次の自己整合性のもとで正の価値を持ち、十分な未来終端性のもとで Ego の制御汎関数を修正しうるものでなければならない。</li>
+            <li>これらの条件が成り立つとき、G をゴール条件付き汎関数
+                <div class="math-block">\[ J_G[u] = \int_t^T V_0(x(\tau), \tau) d\tau + \lambda d(x(T), G)^2 \]</div>
+                <div class="note"><strong>数式が苦手な読者へ：</strong> J<sub>G</sub>[u] は、ゴール G が設定された後に Ego が最小化する総合コストである。前半の積分は通常の内的コストの累積であり、後半の λ d(x(T),G)² は、終点がゴールから遠いほど罰を受ける終端条件である。未来の G が現在の選択を変える仕組みがここに入っている。</div>
+            </li>
+        </ol>
+    </div>
+
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>コンフォートゾーンの外にあることは必要条件である。しかし、それだけでは十分ではない。崖、恐怖、他人から押しつけられた要求も、現在のTCZの外側にある。真のゴールはそれらとは違う。それは現在のTCZの外側にありながら、あなたのより深いSelfが未来世界として設定できるものであり、高次の自己にとって価値があり、十分にリアルで達成可能に感じられると、Egoの現在の選び方そのものを変える。だから真のゴールは、現在のEgoによって選ばれるのではない。Selfによって設定され、その後Egoを再構成するのである。
+    </div>
+
+    <h4>3.1 定理7の数式を一つずつ読む</h4>
+    <p>定理7は二つのことを同時に行っている。第一に、「真の変容的ゴール」と「通常の目標・予定・タスク」を分離する。第二に、そのような真のゴールが終端条件として挿入されたとき、Ego が解いている制御問題そのものが変わることを示す。したがって定理7は「苦米地真のゴール定理」であると同時に、「ゴール外部性・制御再構成定理」でもある。</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>記号</th><th>意味</th><th>日常語での読み方</th></tr></thead>
+            <tbody><tr><td>TCZ₀</td><td>現在の Total Comfort Zone</td><td>現在の主体が自然で安定していると感じる世界。</td></tr></tbody>
+        </table>
+    </div>
+    <p>最初に重要なのは、「現在のTCZの内側」と「外側」の違いである。もし、</p>
+    <div class="math-block">\[ G \in TCZ_0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>これは、候補Gが現在の安定領域内にある場合を表す。現在のTCZ内にあるなら、Egoはそれを既に可能で自然な選択肢として処理できるため、人生を根本的に変える真のゴールではない。
+    </div>
+    <p>ならば、現在のEgoはGを低コストで理解可能な到達先として扱える。この状態は有用かもしれないが、主体の世界を変容させるものではない。それは予定・改善・好み・短期目標である。</p>
+    <p>一方、</p>
+    <div class="math-block">\[ G \notin TCZ_0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>これは、G が現在の TCZ の外にあることを表す。現状の外にあるため、現在の Ego には低コストな選択肢としては見えない。だからこそ、Self によるゴール設定が必要になる。
+    </div>
+    <p>ならば、G は現在の安定世界には含まれていない。これが真のゴールの必要条件である。現在の TCZ を出ないゴールは、現在の TCZ を再構成できないからである。さらに強く、</p>
+    <div class="math-block">\[ \operatorname{dist}(G, TCZ_0) > \varepsilon, \quad \varepsilon > 0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>この式は、G が現在 TCZ から正の距離だけ離れていることを示す。ε>0 は『少しだけ外』ではなく、確かに外にあることを保証する余白である。
+    </div>
+    <p>と書ける。これは、候補ゴールと現在TCZとの距離が0ではなく、単なる微小な外側でもないことを意味する。ゴールは現在のアトラクター盆地の外に構造的に存在する。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>今の自分から見てすでに完全に見えており、「当然できる」と思えるものは、良い目標かもしれないが、厳密な苦米地理論における真のゴールではない。真のゴールは、今の Ego には完全には正当化できない。だからこそ、最初は非現実的・不合理・見えないものとして感じられる。
+    </div>
+
+    <h4>3.2 外側にあるだけでは不十分である</h4>
+    <p>外部性は必要条件であるが、十分条件ではない。現在のTCZ の外には、危険、恐怖、他者からの命令、空想、不可能な状態も存在する。したがって定理7は、外部性に加えて三つの条件を要求する。</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>条件</th><th>必要な理由</th><th>防ぐ失敗</th></tr></thead>
+            <tbody>
+                <tr><td>Self による設定可能性</td><td>Self が G を未来側 TCZ 成分として設定できる必要がある。</td><td>偶然の外部刺激をゴールと誤認すること。</td></tr>
+                <tr><td>自己整合的な正の価値</td><td>G が高次の Self にとって価値を持つ必要がある。</td><td>他者から押しつけられた欲望をゴールと誤認すること。</td></tr>
+                <tr><td>制御再構成能力</td><td>未来終端性が十分高まったとき Ego の制御汎関数を変える必要がある。</td><td>行動を変えない空想をゴールと誤認すること。</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>これらの条件が満たされると、制御問題は通常の Ego 汎関数からゴール条件付き汎関数へ変わる：</p>
+    <div class="math-block">\[ J_G[u] = \int_t^T V_0(x(\tau), \tau) d\tau + \lambda d(x(T), G)^2 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>これは未来ゴール G を終端条件として入れた制御汎関数である。通常の内的コストに加えて、未来時刻 T における状態 x(T) が G から離れているほどコストが増えるため、現在の制御は未来ゴールに引かれる。
+    </div>
+    <p>第一項は通常の累積評価コストである。第二項は終端ゴール罰則であり、終端時刻Tの状態x(T)がゴールGから遠いほど大きくなる。したがって現在の行動は、現在の不快を減らすためだけではなく、未来ゴールへの距離を減らすためにも選ばれるようになる。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>真のゴールが設定される前、Ego は「今の場所から、もっとも無理の少ない道はどこか」と問う。真のゴールが設定された後、Ego はさらに「その未来に近づきながら、もっとも無理の少ない道はどこか」と問うようになる。ここで初めて、未来が現在を支配し始める。
+    </div>
+
+    <h3 id="sec-6">4. 最小定理連鎖</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>番号</th><th>本論文での名称</th><th>最小証明での役割</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>苦米地主定理（可能世界—自我—TCZ統一）<br>状態空間版：苦米地個人TCZ収束定理</td><td>Self / Ego / TCZ を統一し、Ego が安定領域へ戻る基本構造を与える。</td></tr>
+                <tr><td>2</td><td>苦米地Shared-TCZ収束定理</td><td>人の生が個人ではなく共有的であることを示す。</td></tr>
+                <tr><td>3</td><td>苦米地LUB抽象定理</td><td>人生の高次方向として抽象と LUB を導入する。</td></tr>
+                <tr><td>7</td><td>苦米地真のゴール定理</td><td>真のゴールを現在 TCZ 外に定義する。</td></tr>
+                <tr><td>8</td><td>苦米地未来原点認知時間定理</td><td>未来→現在→過去の認知時間を導く。</td></tr>
+                <tr><td>10</td><td>苦米地認知宇宙定理</td><td>物理宇宙と認知宇宙の時間方向の反転を示す。</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>番号はあえてより大きな体系における番号を保持する。本論文の目的は、完全な応用理論を構成することではなく、認知時間の方向を最小限の定理で示すことである。</p>
+
+    <!-- ========== 5. 定理1 ========== -->
+    <h3 id="sec-7">5. 定理1 — 苦米地主定理／個人TCZ収束定理</h3>
+    <div class="theorem-box">
+        <div class="theorem-label">定理1：苦米地主定理／個人TCZ収束定理</div>
+        <p><strong>仮定：</strong>基本仮定 A1～A4（§2.12）が成り立つとする。</p>
+        <p>主体の認知ダイナミクスが閉ループ系</p>
+        <div class="math-block">\[ \dot{x} = F(x, t) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは認知状態 x が時間とともに F(x,t) に従って変化することを表す微分方程式である。点付き x は『時間微分』で、今の状態がどの方向へ動いているかを示す。
+        </div>
+        <p>で表され、V₀(x,t) が Lyapunov 型評価関数であるとする。安定集合</p>
+        <div class="math-block">\[ \Omega_{\theta} = \{ x \mid V_0(x, t) \leq \theta \} \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>Ωθは、評価関数V₀がθ以下である状態の集合である。これはTCZをLyapunov証明用に表した安定領域であり、θは不安定と安定を分けるしきい値である。
+        </div>
+        <p>の外側で</p>
+        <div class="math-block">\[ dV_0/dt \leq -\alpha(V_0 - \theta), \quad \alpha > 0 \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この不等式は、V₀が安定領域の外で指数的に下がることを表す。αは下がる速さであり、V₀−θが大きいほど強く下がる。つまり、系は安定領域へ引き戻される。
+        </div>
+        <p>が成立するとき、</p>
+        <div class="math-block">\[ x^*(t) \to TCZ(x_0) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは、最適軌道 \(x^*(t)\) が初期状態 \(x_0\) から定まる TCZ に収束することを表す。時間が進むと、Ego の軌道は無理なく居られる安定領域へ近づく。
+        </div>
+        <p>である。</p>
+    </div>
+    <p>この定理は、Ego が主体の安定領域へ収束することを示す。これは認知ホメオスタシスの数学的形である。</p>
+    <div class="note">
+        <strong>やさしい説明。</strong> 心は、自分が安定して居られる世界へ戻ろうとする。見慣れたパターンへ戻るのは意志が弱いからではない。Ego が安定領域へ収束するように作動しているからである。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：定理1:個人TCZ収束]</span>
+        <div class="caption">定理1:個人TCZ収束</div>
+    </div>
+
+    <!-- ========== 6. 定理2 ========== -->
+    <h3 id="sec-8">6. 定理2 — 苦米地Shared-TCZ収束定理</h3>
+    <p>個人の安定性と主体間整合性が同時に低下するとき、社会的に結合した主体群は共有安定領域へ収束する。</p>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>式の読み方。二人以上版である。自分のしんどさ V<sub>j</sub> に加えて、相手とのズレ料金 γS も払う。その合計を最小にするプランを各自が選ぶと、全員の軌道は共有の谷 TCZ shared にそろって落ち着く。「仲間と一緒に安定する」ことが、式の形でそのまま書かれている。
+    </div>
+    <div class="theorem-box">
+        <div class="theorem-label">定理2：苦米地Shared-TCZ収束定理</div>
+        <p><strong>仮定：</strong>基本仮定 A1～A5（§2.12）が成り立つとする。</p>
+        <p>N 人の主体が状態 x<sub>i</sub>、個別評価関数 V<sub>i</sub>、対的不整合 S<sub>ij</sub> を持つとする。複合 Lyapunov 関数を</p>
+        <div class="math-block">\[ \mathcal{L}(x) = \sum_i V_i(x_i, t) + \sum_{i,j} \gamma_{ij} S_{ij}(x_i, x_j), \quad \gamma_{ij} > 0 \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong> ℒ(x) は複数人の総合ポテンシャルである。各人の個別不安定性 V<sub>i</sub> と、他者とのずれ S<sub>ij</sub> を社会的結合係数 γ<sub>ij</sub> で重みづけして足している。つまり、個人の安定と人間関係の整合を同時に測る量である。
+        </div>
+        <p>と定義する。もし</p>
+        <div class="math-block">\[ d\mathcal{L}/dt \leq -\alpha(\mathcal{L} - \theta) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この式は、集団全体の不安定性がしきい値 θ へ向けて下がることを示す。ℒ が下がるとは、各人が安定し、同時に相互のずれも減っていくという意味である。
+        </div>
+        <p>が共有閾値領域の外側で成立するなら、</p>
+        <div class="math-block">\[ x^*(t) \to TCZ^{\text{shared}} \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この式は、結合された人々の軌道が共有TCZに収束することを表す。人間は孤立した存在ではなく、関係性の中で共有安定領域へ向かう。
+        </div>
+        <p>である。</p>
+    </div>
+    <p>定理2が人の生き方の理論に必要なのは、人間の生が孤立していないからである。家族、友人、組織、文化、国家は、個人の安定地形を構成する。</p>
+    <div class="note">
+        <strong>やさしい説明。</strong> あなたの人生は、あなた一人のTCZ だけでできていない。他者との関係の中で共有安定領域が作られる。人間は共有された安定性の中で生きている。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：定理2:Shared-TCZ収束]</span>
+        <div class="caption">定理2:Shared-TCZ収束</div>
+    </div>
+
+    <!-- ========== 7. 定理3 ========== -->
+    <h3 id="sec-9">7. 定理3 — 苦米地LUB抽象定理</h3>
+    <div class="figure">
+        <span class="figure-placeholder">[図：抽象度とランダム性 — 高次構造が下位レベルの見かけの偶然を説明する]</span>
+        <div class="caption">抽象度とランダム性 — 高次構造が下位レベルの見かけの偶然を説明する</div>
+    </div>
+    <div class="theorem-box">
+        <div class="theorem-label">定理3：苦米地LUB抽象定理</div>
+        <p><strong>仮定：</strong>基本仮定 A1～A6（§2.12）が成り立つとする。</p>
+        <p>認知世界が包摂半順序束を形成し、抽象ポテンシャル A(x) が</p>
+        <div class="math-block">\[ A(x) = 0 \Leftrightarrow \phi(x) = \operatorname{LUB}(W_1, \dots, W_n) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>A(x)=0 は、状態 x の抽象表現 φ(x) が複数世界 W₁,…,Wₙ の LUB に一致することを意味する。A は LUB からの距離を測る抽象ポテンシャルで、0 なら高次統合に到達している。
+        </div>
+        <p>を満たすとする。抽象を含むLyapunov 関数を</p>
+        <div class="math-block">\[ \mathcal{L}_A(x) = \sum_i V_i(x_i, t) + \sum_{i,j} \gamma_{ij} S_{ij}(x_i, x_j) + \eta A(x), \quad \eta > 0 \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ:</strong> ℒ<sub>A</sub> は、個人安定・社会的整合・抽象統合を同時に含むLyapunov 関数である。ηA(x) の項が、単なる共有ではなく、より高い抽象度のLUB へ向かう力を加えている。
+        </div>
+        <p>とする。もし</p>
+        <div class="math-block">\[ d\mathcal{L}_A/dt \leq -\alpha(\mathcal{L}_A - \theta_A) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ:</strong> この式は、抽象を含む総合ポテンシャル ℒ<sub>A</sub> がしきい値 θ<sub>A</sub> へ向けて下がることを表す。つまり、系は個人安定と共有安定だけでなく、高次の目的へも収束する。
+        </div>
+        <p>ならば、</p>
+        <div class="math-block">\[ x^*(t) \to \operatorname{LUB}(W_1, \dots, W_n) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは、最適軌道が複数世界の最小上界LUBに収束することを示す。LUBとは多様な世界を消さずに包摂する最小の高次抽象である。
+        </div>
+        <p>である。</p>
+    </div>
+    <p>定理3は、安定性だけではなく「上昇」を導入する。人は安全へ戻るだけでなく、より高い意味へ上がることができる。</p>
+    <div class="note">
+        <strong>やさしい説明。</strong> 人生は安定するだけでは十分ではない。より高い意味へ上がる必要がある。LUB は、その高い意味の数学的表現である。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：定理3:LUB収束]</span>
+        <div class="caption">定理3:LUB収束</div>
+    </div>
+
+    <!-- ========== 第Ⅱ部 ========== -->
+    <h2 id="sec-10">第Ⅱ部 認知時間と認知宇宙の理論（定理7・8・10）</h2>
+
+    <h3 id="sec-11">8. なぜ定理1～3だけでは足りないのか</h3>
+    <p>定理1～3は、安定、共有、抽象を記述する。しかし、まだ「人は何に向って生きるのか」を定義していない。狭いTCZに安定することもできる。低次の共有TCZに集団で閉じこもることもできる。ある抽象へ上がっても、それが防衛的・慣習的な抽象にとどまることもある。</p>
+    <p>人の生き方の理論には、もう一つの概念が必要である。それが真のゴールである。</p>
+
+    <!-- ========== 9. 定理7 ========== -->
+    <h3 id="sec-12">9. 定理7 — 苦米地真のゴール定理</h3>
+    <div class="theorem-box">
+        <div class="theorem-label">定理7：苦米地真のゴール定理</div>
+        <p><strong>仮定：</strong>基本仮定 A1～A4（§2.12）が成り立つとする。</p>
+        <p>現在の Total Comfort Zone を TCZ₀ とする。未来状態または未来 TCZ 成分 G が真の変容的ゴールであるためには、外部性条件</p>
+        <div class="math-block">\[ G \notin TCZ_0 \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この式は、真のゴール G が現在の TCZ₀ の外側にあることを再確認している。外側にあるからこそ、それは現状の延長ではなく、現在の世界を変える力を持つ。
+        </div>
+        <p>を満たさなければならない。さらに、境界曖昧性を避けるためには、ある ε >0 に対して</p>
+        <div class="math-block">\[ \operatorname{dist}(G, TCZ_0) > \varepsilon \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この式は、G が TCZ₀ から ε 以上離れていることを示す。ε は『意味のある外部性』を表し、真のゴールが単なる小さな改善ではないことを保証する。
+        </div>
+        <p>が望ましい。加えて、G は Self によって未来終端条件として設定可能であり、高次自己整合的な正の価値を持ち、未来終端条件として機能するとき Ego の制御汎関数を再構成しうるものでなければならない。</p>
+    </div>
+    <p>定理7は「ゴール」という言葉を定義する。真のゴールは、現在の自己にすでに適合している望みではない。それは現在の安定領域の外にある未来世界である。だから現在の Ego には最初から自然には見えない。</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>条件</th><th>式</th><th>意味</th></tr></thead>
+            <tbody>
+                <tr><td>外部性</td><td>\( G \notin TCZ_0 \)</td><td>ゴールは現在のコンフォートゾーン外にある。</td></tr>
+                <tr><td>分離性</td><td>\(\operatorname{dist}(G,TCZ_0)>\varepsilon\)</td><td>境界上ではなく、意味を持って外側にある。</td></tr>
+                <tr><td>Self設定可能性</td><td>\( s_{\text{Self}}(TCZ_0)=TCZ_G \)</td><td>Self が新しい未来側安定領域を定義できる。</td></tr>
+                <tr><td>自己整合性</td><td>\( C_{\text{Self}}(G)>0 \)</td><td>高次の自己と整合する。</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="note">
+        <strong>やさしい説明。</strong> すでに見えるもの、すでにやり方が分かるもの、すでに今の自分に合っているものは、有益ではあっても真のゴールではない。真のゴールは、今の Ego が自然に選べない未来である。それは古い Ego が選ぶものではなく、Self が未来として設定するものである。
+    </div>
+
+    <!-- ========== 10. 定理8 ========== -->
+    <h3 id="sec-13">10. 定理8 — 苦米地未来原点認知時間定理</h3>
+    <div class="theorem-box">
+        <div class="theorem-label">定理8：苦米地未来原点認知時間定理</div>
+        <p><strong>仮定：</strong>基本仮定 A1～A4 および A7（§2.12）が成り立つとする。</p>
+        <p>真のゴール G が未来終端条件として設定されたとする。ゴール基準制御汎関数を</p>
+        <div class="math-block">\[ J_G[u] = \int_t^T V_0(x(\tau), \tau) d\tau + \lambda d(x(T), G)^2, \quad \lambda > 0 \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この式は、未来ゴール G を制御問題に入れた総合コストである。第一項は現在から未来までの累積不安定性、第二項は終点が G から離れることへの罰である。λ は未来ゴールをどれほど重く見るかを表す。
+        </div>
+        <p>と定義する。最適制御方策は</p>
+        <div class="math-block">\[ u^*(t; G) = \arg \min_u J_G[u] \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは、G を終端条件として含むコスト J<sub>G</sub> を最小化する制御が、現在の最適行動 u*(t;G) であることを表す。現在の行動は、未来の G を前提に決まる。
+        </div>
+        <p>である。終端項が非退化であるとき、現在の制御方策は未来ゴール G に依存する。過去事象 p の意味を I(p/G) と書けば、認知時間の実効的方向は</p>
+        <div class="math-block">\[ G \to u^*(t;G) \to I(p/G) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この矢印列は、認知時間の実効方向を表す。未来ゴール G が現在の制御 u*(t;G) を決め、その現在のコミットメントが過去事象 p の意味 I(p|G) を再構成する。
+        </div>
+        <p>である。すなわち、認知時間は未来ゴールから現在の Ego 制御へ、さらに過去の意味へ流れる。</p>
+    </div>
+    <p>これが本論文の中心定理である。これは物理時間が逆向きに進むという意味ではない。認知における制御と意味の実効方向が未来原点である、という意味である。</p>
+    <p>同値性の両方向 — 最適性から HJB 方程式が従うこと、および HJB 方程式の解が価値関数と最適フィードバックを与えること — は、付録 A.5 の動的計画原理と検証補題 A.5.1 によって自足的に証明される。</p>
+    <div class="figure">
+        <span class="figure-placeholder">[図：定理8：価値と意味は 未来G → 現在 → 過去 と流れる]</span>
+        <div class="caption">定理8：価値と意味は 未来G → 現在 → 過去 と流れる</div>
+    </div>
+
+    <!-- ========== 11. ========== -->
+    <h3 id="sec-14">11. 未来原点制御としての人の生き方</h3>
+    <p>定理8により、この理論は認知理論から人の生き方の理論へ変わる。人の生は、過去の原因への反応の列ではない。未来世界が現在の行動と過去の意味を組織する過程である。</p>
+    <p>これは生物学、記憶、環境、歴史を否定しない。それらだけでは人の生を決定できないと言うのである。決定的な問いは、どの未来 G が Ego の制御問題の終端条件になるかである。</p>
+    <p>過去は条件を説明する。未来は人生を組織する。</p>
+    <p>過去が現在を決めると信じる人に残された戦略は、現在 TCZ の中で最適化することだけである。</p>
+
+    <!-- ========== 12. ========== -->
+    <h3 id="sec-15">12. 物理時間と認知時間</h3>
+    <p>ここで時間の二つの階層を区別する。</p>
+    <h4>12.1 物理時間</h4>
+    <p>最低抽象度では、宇宙は物理時空として表れる。</p>
+    <div class="math-block">\[ \pi_{\perp}(\mathcal{U}) = \mathbb{R}^3 \times \mathbb{R}_{\text{phys}} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> π⊥は認知＝情報宇宙を最低抽象度へ射影する写像である。その射影が三次元空間 R³ と物理時間 R<sub>phys</sub> からなる物理時空として現れる、という意味である。
+    </div>
+    <p>物理時間は物理宇宙の座標である。その時間の矢は通常、熱力学的エントロピー増大と結びつけられる。</p>
+    <div class="math-block">\[ dS_{\text{phys}}/dt_{\text{phys}} \ge 0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> この式は、物理空間では通常、物理エントロピー S<sub>phys</sub> が物理時間 t<sub>phys</sub> とともに増大することを表す。これは物理層における時間の矢を表現している。
+    </div>
+
+    <h4>12.2 認知時間</h4>
+    <p>より高い抽象度では、宇宙は単なる物理時空ではない。それは半順序と LUB によって構造化された認知＝情報空間である。各 LUB L について、未来 LUB-TCZ G<sub>L</sub> と意味擬距離 d<sub>L</sub> を定義する。このとき認知時間を</p>
+    <div class="math-block">\[ \tau_L(x) = d_L(x, G_L) \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong> τ<sub>L</sub>(x) は、状態 x が未来 LUB-TCZ である G<sub>L</sub> からどれだけ意味的に離れているかを表す認知時間距離である。認知時間は現在ではなく未来 LUB-TCZ を原点にして測られる。
+    </div>
+    <div class="note">
+        <strong>やさしい説明。</strong> 物理時間は「何が何の後に起きたか」を問う。認知時間は「現在が、人生に意味を与える未来世界からどれだけ離れているか」を問う。これは異なる階層の記述である。
+    </div>
+
+    <!-- ========== 13. 定理10 ========== -->
+    <h3 id="sec-16">13. 定理10 — 苦米地認知宇宙定理</h3>
+    <div class="theorem-box">
+        <div class="theorem-label">定理10：苦米地認知宇宙定理／LUB基準認知時間定理</div>
+        <p><strong>仮定：</strong>基本仮定 A1～A4 および A8（§2.12）が成り立つとする。</p>
+        <p>宇宙を認知＝情報の半順序空間</p>
+        <div class="math-block">\[ (\mathcal{U}, \leq) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは宇宙を包摂半順序空間として表す記法である。U は認知＝情報宇宙全体、≤ は『包摂される／より低抽象である』という順序を表す。
+        </div>
+        <p>としてモデル化する。最低抽象度射影を</p>
+        <div class="math-block">\[ \pi_{\perp}(\mathcal{U}) = \mathbb{R}^3 \times \mathbb{R}_{\text{phys}} \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは、認知＝情報宇宙を最低抽象度に射影すると物理時空が現れることを表す。物理時間は、全宇宙の唯一の時間ではなく、最低抽象度層における座標として位置づけられる。
+        </div>
+        <p>とする。各 LUB L について、それに対応する未来 LUB-TCZ を G<sub>L</sub> とし、</p>
+        <div class="math-block">\[ \tau_L(x) = d_L(x, G_L) \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この式は、各 LUB に対応する認知時間軸を定義する。状態 x と未来 LUB-TCZ G<sub>L</sub> の意味距離 d<sub>L</sub> が、その LUB における時間距離 τ<sub>L</sub> になる。
+        </div>
+        <p>と定義する。認知軌道に沿って</p>
+        <div class="math-block">\[ d\tau_L / dt \leq -c_L \tau_L, \quad c_L > 0 \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>この不等式は、LUB 基準の認知時間距離 τ<sub>L</sub> が時間とともに減少することを表す。c<sub>L</sub> は収束速度であり、未来 LUB-TCZ へ近づくほど τ<sub>L</sub> は小さくなる。
+        </div>
+        <p>が成り立つなら、</p>
+        <div class="math-block">\[ \tau_L(x(t)) \to 0, \text{ したがって } x(t) \to G_L \]</div>
+        <div class="note" style="margin:0.8rem 0;">
+            <strong>数式が苦手な読者へ：</strong>これは、τ<sub>L</sub> が 0 に近づく、すなわち状態 x(t) が未来 LUB-TCZ G<sub>L</sub> に近づくことを表す。認知時間は未来原点へ向かって収束する軸として現れる。
+        </div>
+        <p>である。したがって物理時間は最低抽象度の物理宇宙における座標であり、認知時間は各 LUB-TCZ における未来原点意味軸である。物理的射影では時間は過去から未来へ記述されるが、認知時間は未来 LUB-TCZ から現在制御と過去意味へ組織される。</p>
+    </div>
+    <p>上の降下条件は独立の仮定ではなく、層別散逸性（仮定 A8）のもとで最適方策 π<sub>L</sub> から導かれる。距離関数の非平滑性を含む厳密な導出は付録 A.6（補題 A.6.1）で与える。</p>
+    <div class="note">
+        <strong>重要な注意。</strong> 定理10は熱力学第二法則が間違っているとは言っていない。物理粒子が時間を逆向きに進むとも言っていない。物理宇宙と認知宇宙は異なる抽象階層である。物理層では時間は物理的継起の座標であり、認知層では時間は未来原点の意味収束軸である。
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：各LUB階層が自分の「未来原点時計」τ<sub>L</sub>を持つ]</span>
+        <div class="caption">定理10：各LUB階層が自分の未来原点時計 τ<sub>L</sub> を持つ</div>
+    </div>
+
+    <!-- ========== 14. ========== -->
+    <h3 id="sec-17">14. 物理宇宙と認知宇宙における時間の反転</h3>
+    <p>「時間の流れが逆である」という表現は、精密に理解されなければならない。最低抽象度の物理宇宙では、時間は物理的継起として記述される。過去の原因が未来の結果を生むと語る。一方、認知宇宙では、制御の原点は未来である。未来ゴールが現在の行動を選択し、現在のコミットメントが過去の意味を再構成する。</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>階層</th><th>時間方向</th><th>エントロピー方向</th><th>意味</th></tr></thead>
+            <tbody><tr><td>物理宇宙</td><td>過去 → 未来</td><td>増大</td><td>物理的継起</td></tr></tbody>
+        </table>
+    </div>
+
+    <!-- ========== 15. ========== -->
+    <h3 id="sec-18">15. 系：成功とは未来原点時間の確信である</h3>
+    <p>自己啓発、コーチング、リーダーシップにおいて、成功には未来ゴールを単なる願望ではなく制御方策の原点として扱うことが必要である。形式的には、実践者は \(J_0\) ではなく \(J_G\) によって動かなければならない。</p>
+    <div class="math-block">\[ J_0[u] = \int V_0 dt \to J_G[u] = \int V_0 dt + \lambda d(x(T), G)^2 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>この式は、ゴールなしの通常コスト J₀ が、ゴール G を含むコスト J<sub>G</sub> へ変わることを示す。右辺に終端距離の罰が入ることで、未来 G が現在の制御問題の一部になる。
+    </div>
+    <p>したがって、成功には、認知時間が未来から過去へ流れるという確信が必要である。</p>
+    <p>自己啓発、コーチング、リーダーシップは表面的には異なる。自己啓発は自分の人生に適用される。コーチングは他者が現在TCZ の外に未来を設定することを、内容に介入せず支援する。リーダーシップは集団が高次の未来を共有することを支援する。しかし、三者の数学的構造は同じである。</p>
+    <blockquote>
+        成功とは、認知時間が未来から過去へ流れると確信することである。
+    </blockquote>
+    <p>これは哲学的主張ではない。本論文の形式体系の中では、未来ゴールが制御汎関数に入ると、現在行動は未来側から選択され、過去はその未来の意味によって再構成される。これは数学的事実である。</p>
+
+    <!-- ========== 16. 結論 ========== -->
+    <h3 id="sec-19">16. 結論</h3>
+    <p>本論文は、人の生き方のための最小定理体系を構成した。必要だったのは次の連鎖である。</p>
+    <div style="font-family:'Inter',sans-serif; font-size:1.3rem; font-weight:500; color:var(--primary); background:var(--accent-light); padding:1rem 1.5rem; border-radius:8px; display:inline-block; margin:1rem 0;">
+        定理1 → 定理2 → 定理3 → 定理7 → 定理8 → 定理10
+    </div>
+    <p>本論文は個々の定理を超えて、苦米地時間論の基盤論文として位置づけられる。すなわち、人間にとって時間とは、過去から未来へ流れる単なる物理座標ではなく、その原点が未来にある認知的な軸である、という主張である。本論文で確立した最小連鎖——TCZ、Ego、LUB、真のゴール、未来原点認知時間、そして認知宇宙——は、その時間論を築くための厳密な基盤として提示される。</p>
+    <ol>
+        <li>Ego は TCZ へ収束する。</li>
+        <li>人の生は社会的に結合され、共有安定領域を形成する。</li>
+        <li>高次の人間的生には LUB による抽象が必要である。</li>
+        <li>真のゴールは現在 TCZ の外にある。</li>
+        <li>そのゴールが未来終端条件として設定されると、現在の制御方策は未来側から選ばれる。</li>
+        <li>過去の意味はその未来によって再構成される。</li>
+        <li>宇宙論的には、物理時間と認知時間は抽象階層を異にする反対方向の時間として現れる。</li>
+    </ol>
+    <p>したがって、中心命題は確立された。</p>
+    <blockquote style="font-size:1.5rem; border-left-color:var(--primary-light); background:#FDF3F6;">
+        認知時間は未来から現在へ、さらに過去へ流れる。
+    </blockquote>
+    <p>人は本来、過去に押されて生きるのではない。未来世界が現在の行動の原点になるとき、人は本当に生き始める。そして過去は、その未来によって組織された素材へ変わる。</p>
+    <p>自己啓発、コーチング、リーダーシップは、同じ構造の上に成立する。それらに共通する原理は、成功とは認知において時間が未来から過去へ流れると確信することである、という点にある。これは励ましの言葉ではない。TCZ、Ego 制御、真のゴールの外部性、LUB 基準認知時間から導かれる数学的帰結である。</p>
+
+    <!-- ========== 付録 ========== -->
+    <h2 id="sec-20">付録 — 定理の深掘り：記号・直感・具体例</h2>
+    <p>本付録は、本論文のすべての定理を一箇所で総覧する。各項目は、言明を π<sub>c</sub> 形式で示し、記号の完全な読み方、その背後にある直感、そして具体例を与える。続く厳密証明を飛ばしても全体の論理構造を把握できるよう書かれている。</p>
+
+    <h4>定理1 — 個人安定収束（苫米地主定理）</h4>
+    <div class="math-block">\[ \pi_c(x) = \arg \min_{u(t)} \mathbb{E} \int_0^T V_0(x(t), t) dt \Rightarrow x^*(t) \to TCZ(x_0) \]</div>
+    <p><strong>記号</strong> π<sub>c</sub> = Ego の認知制御方策；V₀ = 純粋な評価コスト（ひずみ・不安定さ）；𝔼 = 不確実性下の期待値；T = 最適化の地平；x*(t) = 最適軌道；TCZ(x₀) = x₀ から到達可能な安定領域。</p>
+    <p><strong>直感</strong> Ego は期待累積ひずみを最小化し続けるため、軌道は出発点によらずコンフォートゾーンへ引き込まれる。コンフォートゾーンを動かさずに行動だけ強いても元に戻る。</p>
+    <p><strong>具体例</strong> 早起きを決意しても、夜更かしを軸に組まれた TCZ のままなら軌道は引き戻される。TCZ 自体を再設計するまで失敗する。</p>
+
+    <h4>定理2 — Shared-TCZ 収束</h4>
+    <div class="math-block">\[ \pi_i = \arg \min_{u_i(t)} \mathbb{E} \int_0^T (V_i + \sum_j \gamma_{ij} S_{ij}) dt \Rightarrow x^*(t) \to TCZ_{\text{shared}} \]</div>
+    <p><strong>記号</strong> π<sub>i</sub> = 主体 i の方策；V<sub>i</sub> = 自身の評価コスト；γ<sub>ij</sub> = j への社会的結合の強さ；S<sub>ij</sub> = 対の不整合；TCZ<sub>shared</sub> = 各 TCZ の重なり。</p>
+    <p><strong>直感</strong> 各主体は自己のひずみと社会的不整合を同時に最小化し、結合した主体は共有安定領域へ収束する。リーダーシップは命令ではなくこの共有地盤を設計することである。</p>
+    <p><strong>具体例</strong> チームは命令ではなく全員が自然と感じる共通のやり方に落ち着くことで結束する。共有領域の外の指示は静かに無効化される。</p>
+
+    <h4>定理3 — LUB 抽象（Higher-Purpose 統合）</h4>
+    <div class="math-block">\[ \pi_i = \arg \min_{u_i(t)} \mathbb{E} \int_0^T (V_i + \sum_j \gamma_{ij} S_{ij} + \eta_i A) dt, \quad A = 0 \Leftrightarrow \phi = \operatorname{LUB}(W_1, \dots, W_N) \Rightarrow x^*(t) \to \operatorname{LUB}(W_1, \dots, W_N) \]</div>
+    <p><strong>記号</strong> η<sub>i</sub> = 抽象への重み；A(x) = 抽象ポテンシャル（共有の高次抽象からの距離）；φ = 包摂束への抽象写像；LUB = 最小上界（最も高い共有抽象）。</p>
+    <p><strong>直感</strong> 抽象への引力項を加えると、収束先は単なる低次の重なりでなく LUB へ移る。賢い主体は自己安定・調和・高い目的を同時に最適化する。</p>
+    <p><strong>具体例</strong> 本物の高次目的に向かう組織は、相互の快適さを超えて共有された意味へとメンバーを引き上げる。</p>
+
+    <h4>定理7 — 真のゴール</h4>
+    <div class="math-block">\[ G \notin TCZ_0 \quad \text{かつ} \quad \operatorname{dist}(G, TCZ_0) > \varepsilon \]</div>
+    <p><strong>記号</strong> G = 候補となるゴール状態；TCZ₀ = 変革前の現在のコンフォートゾーン；dist(·,·) = 認知状態空間の距離；ε = 境界の曖昧さに対する余裕。</p>
+    <p><strong>直感</strong> 本物の変革的ゴールは現在のコンフォートゾーンの外になければならない。内側にある状態は改善やタスクであって真のゴールではない。到達には TCZ の変更が要る。</p>
+    <p><strong>具体例</strong> 「机を片づける」は現在のTCZ の内側（タスク）；「別種の専門家になる」は外側（真のゴール）で、コンフォートゾーンの再設計を要する。</p>
+
+    <h4>定理8 — 未来原点認知時間</h4>
+    <div class="math-block">\[ J_G[u] = \int_t^T V_0(x(\tau), \tau) d\tau + \lambda d(x(T), G)^2, \quad u^*(t; G) = \arg \min J_G[u] \Rightarrow G \to u^*(t; G) \to I(p|G) \]</div>
+    <p><strong>記号</strong> J<sub>G</sub>[u] = ゴール条件付きコスト汎関数；G = 終端条件としての未来ゴール；λ = 到達への重み；d(x(T),G) = 終端でのゴールへの距離；u*(t;G) = G の下での最適制御；I(p|G) = G の下で再編成された過去 p の意味。</p>
+    <p><strong>直感</strong> 未来ゴールが終端条件として入ると、現在の行動は未来側から選ばれ、過去の意味もその未来によって再編成される――認知時間は実質的に 未来→現在→過去 へ流れる。</p>
+    <p><strong>具体例</strong> 現実として扱う未来を固定すると、今日の選択はそこから逆算され、過去の出来事はその未来への一歩として読み直される。</p>
+
+    <h4>定理10 — 認知宇宙</h4>
+    <div class="math-block">\[ \tau_L(x) = d_L(x, G_L), \quad d\tau_L / dt \leq -c_L \tau_L \Rightarrow \tau_L \to 0 \]</div>
+    <p><strong>記号</strong> τ<sub>L</sub> = 抽象層 L における認知時間；d<sub>L</sub> = 層 L のゴールへの擬距離；G<sub>L</sub> = 層 L のゴール；c<sub>L</sub> > 0 = 収縮率；π⊥(ω) = R³ × R<sub>phys</sub> = 認知宇宙の物理的射影。</p>
+    <p><strong>直感</strong> 認知時間はゴールへの擬距離であり、ゼロへ収縮する。抽象層をまたぐと、物理時間と認知時間は実効的に逆向きの方向をとる。</p>
+    <p><strong>具体例</strong> 長年の目標に近づくほど、物理的な時計は前へ進んでも、それまでの「時間的な距離」の感覚はゼロへ縮む。</p>
+
+    <!-- ========== 厳密証明 ========== -->
+    <h2 id="sec-21">付録 — 厳密証明</h2>
+
+    <h3 id="sec-22">A.0 統一 Lyapunov 補題</h3>
+    <p>閉ループ系 \(\dot{z}=F(z)\) と連続微分可能な \(\Phi(z)\) を考える。閾値集合を</p>
+    <div class="math-block">\[ \Omega_{\theta} = \{ z \mid \Phi(z) \le \theta \} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>Ωθは、一般のLyapunov関数Φがしきい値θ以下である状態集合である。これはあらゆる定理に共通する安定領域の抽象形である。
+    </div>
+    <p>とする。すべての \(z \notin \Omega_{\theta}\) に対して</p>
+    <div class="math-block">\[ \nabla \Phi(z) \cdot F(z) \le -\alpha (\Phi(z) - \theta), \quad \alpha > 0 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>この式は、Lyapunov 関数 Φ が安定領域の外で減少する条件である。∇Φ·F は軌道に沿った Φ の変化率を表し、それが負なら系は安定領域へ向かう。
+    </div>
+    <p>が成立するとする。\(y(t)=\Phi(z(t))-\theta\) とおけば \(\dot{y} \le -\alpha y\) である。比較定理により</p>
+    <div class="math-block">\[ \Phi(z(t)) - \theta \le (\Phi(z_0) - \theta)e^{-\alpha t} \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>この式は、Φ(z(t)) が指数的に θ に近づくことを示す比較定理の結果である。時間が進むにつれて、現在の不安定性は初期値から指数的に減少する。
+    </div>
+    <p>である。したがって \(\operatorname{dist}(z(t), \Omega_{\theta}) \to 0\) である。これが定理1～3の共通証明骨格である。</p>
+    <p><strong>補足（コスト最小化から降下条件へ）。</strong>ここで用いる降下仮定は、最適制御の定式化 \(\pi_c = \arg \min_u \mathbb{E} \int_0^T V_0 \, d\tau\) の力学的内容を厳密化したものであり、単なる仮定ではなく次のように正当化される。価値関数を \(J^*(x,t) = \inf_u \mathbb{E} \int_t^T V_0(x(\tau),\tau) d\tau\) とする。所与の正則性（力学の局所リプシッツ性・許容制御・J* の連続微分可能性）の下で、J* は HJB 方程式 \(-\partial/\partial t J^* = \min_u (V_0 + \nabla J^* \cdot f(x,u,t))\) を満たす。したがって最適閉ループに沿って \(dJ^*/dt = -V_0 \le 0\)、すなわち π<sub>c</sub> の下で価値関数は非増加である。さらに、閉ループが V₀ に関して散逸的かつ可検出である——コンフォート集合 Ω<sub>θ</sub> が到達可能で、最適フィードバックが Ω<sub>θ</sub> の外で Φ（V₀、等価的に J*）について \(d\Phi/dt \le -\alpha(\Phi-\theta)\) を成立させる率 α>0 を許す——ことを仮定する。この散逸性仮定が「Ego がより低い評価コストへ向かう」の力学的意味であり、最適性のみからは従わない。これを認めれば、収束の結論は比較論法から従う。境界 ∂Ω<sub>θ</sub> では同じ不等式が \(d\Phi/dt \le 0\) を与えるため、Ω<sub>θ</sub> は前方不変であり（Nagumo の条件）、軌道は再び外へ出ることはなく、単なる境界接触ではなく \(\operatorname{dist}(x(t), \Omega_{\theta}) \to 0\) が得られる。</p>
+    <div class="figure">
+        <span class="figure-placeholder">[図：A.1 証明の共通パターン（全定理の型）]</span>
+        <div class="caption">A.1 証明の共通パターン（全定理の型）</div>
+    </div>
+    <div class="figure">
+        <span class="figure-placeholder">[図：A.1 LaSalle 不変原理]</span>
+        <div class="caption">A.1 LaSalle 不変原理</div>
+    </div>
+
+    <h3 id="sec-23">A.1 定理1 — 苦米地主定理の証明</h3>
+    <p><strong>証明対象の定理式・補題式</strong></p>
+    <div class="math-block">\[ \pi_c(x) = \arg \min_u \int_0^T V(x(t),t) dt \Rightarrow x^*(t) \to TCZ(x_0). \]</div>
+    <p><strong>厳密証明の数式骨格</strong></p>
+    <div class="math-block">\[ \Phi = V, \quad \Omega_{\theta} = TCZ(x_0); \quad dV/dt \le -\alpha (V - \theta); \quad V(x(t),t) - \theta \le (V(x_0,0)-\theta)e^{-\alpha t}; \quad x^*(t) \to TCZ(x_0). \]</div>
+    <p><strong>変数・記号と式の読み方</strong></p>
+    <div class="table-wrapper">
+        <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody><tr><td>V</td><td>基礎評価ポテンシャル。不安定性・不快・評価コスト</td></tr></tbody></table>
+    </div>
+    <p><strong>状態空間等価表現</strong></p>
+    <div class="math-block">\[ x^*(t) \to TCZ(x_0) = \{ x \in X \mid V(x,t) \le \theta \} \]</div>
+    <p>これは証明対象式そのものではなく、定理1の収束先TCZを閾値集合として書いた等価な状態空間表現である。証明対象の定理式は直前の \(\pi_c(x)=\arg \min \int V dt \Rightarrow x^*(t)\to TCZ(x_0)\) である。</p>
+    <p>\(\Phi(x,t)=V(x,t)\) とおき、</p>
+    <div class="math-block">\[ \Omega_{\theta} = \{ x \in X \mid V(x,t) \le \theta \} \]</div>
+    <p>を定義する。定義により、これは到達可能集合上で見た TCZ(x₀) の状態空間表現である。Ego 制御方策 π₀ が閉ループダイナミクス \(\dot{x}=F(x,t)\) を誘導し、\(x \notin \Omega_{\theta}\) において</p>
+    <div class="math-block">\[ \partial/\partial t V(x,t) + \nabla V(x,t) \cdot F(x,t) \le -\alpha (V(x,t) - \theta) \]</div>
+    <p>を満たすとする。\(y(t)=V(x(t),t)-\theta\) とおく。Ω<sub>θ</sub> の外側では y(t)>0 であり、</p>
+    <div class="math-block">\[ \dot{y}(t) \le -\alpha y(t) \]</div>
+    <p>である。比較定理により、</p>
+    <div class="math-block">\[ y(t) \le y(0)e^{-\alpha t} \]</div>
+    <p>が得られる。したがって \(\limsup_{t\to\infty} V(x(t),t) \le \theta\) である。関連する劣位集合のコンパクト性と V の連続性より、</p>
+    <div class="math-block">\[ \operatorname{dist}(x(t), \Omega_{\theta}) \to 0 \]</div>
+    <p>が従う。ΩθはTCZ閾値集合であるから、最適軌道はTCZ(x₀)へ収束する。可能世界意味論と状態空間制御の五ステップ同値性により、Self 演算子をπ<sub>c</sub>として実装することは、同じ収束主張を力学系の言語で表すことに等しい。よってSelf、Ego、TCZは、意味的構造・制御プロセス・安定極限集合として統一される。■</p>
+
+    <h3 id="sec-24">A.2 定理2の証明</h3>
+    <p><strong>証明対象の定理式</strong></p>
+    <div class="math-block">\[ \pi_i = \arg \min_{u_i(t)} \int_0^T (V_i(x_i(t), t) + \sum_j \gamma_{ij} S_{ij}(x_i, x_j)) dt \Rightarrow x^*(t) \to TCZ^{\text{shared}} \]</div>
+    <p><strong>厳密証明の数式骨格</strong></p>
+    <div class="math-block">\[ \mathcal{L}(x, t) = \sum_i V_i(x_i, t) + \sum_{i,j} \gamma_{ij} S_{ij}(x_i, x_j); \quad \gamma_{ij} > 0; \]</div>
+    <div class="math-block">\[ \dot{\mathcal{L}} \le -\alpha (\mathcal{L} - \theta) \text{ outside } \Omega_{\theta}^{\mathcal{L}}; \]</div>
+    <div class="math-block">\[ \operatorname{dist}(x(t), \Omega_{\theta}^{\mathcal{L}}) \to 0; \quad S_{ij} \to 0; \quad x^*(t) \to TCZ^{\text{shared}}. \]</div>
+    <p><strong>変数・記号と式の読み方</strong></p>
+    <div class="table-wrapper">
+        <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody><tr><td>S<sub>ij</sub></td><td>主体 i と主体 j の認知的不整合。典型的には ||x<sub>i</sub>-x<sub>j</sub>||²。</td></tr></tbody></table>
+    </div>
+    <p>集団状態を \(x=(x_1,\dots,x_N)\) とする。各主体 i は、自分自身の評価的不安定性 V<sub>i</sub> と、他者 j との認知的不整合 S<sub>ij</sub> を同時に含む累積コストを最小化する制御方策 π<sub>i</sub> に従う。ここで S<sub>ij</sub> ≥ 0、γ<sub>ij</sub> > 0 とする。</p>
+    <p>複合 Lyapunov 関数を \(\mathcal{L}(x,t)=\sum_i V_i(x_i,t)+\sum_{i,j}\gamma_{ij}S_{ij}(x_i,x_j)\) と定義する。閉ループ軌道上で \(\dot{\mathcal{L}} \le -\alpha(\mathcal{L}-\theta)\) が安定集合 Ω<sub>θ</sub><sup>ℒ</sup> の外側で成り立つなら、統一 Lyapunov 補題により \(\operatorname{dist}(x(t), \Omega_{\theta}^{\mathcal{L}}) \to 0\) が従う。</p>
+    <p>ℒ のすべての項は非負であるため、ℒ が低いことは、各主体の個人不安定性が小さく、かつ主体間の不整合 S<sub>ij</sub> が小さいことを意味する。さらに社会的結合グラフが強連結であり、ℒ=0 の最大不変集合において各結合辺の S<sub>ij</sub> がゼロへ向かうなら、LaSalle の不変性原理により S<sub>ij</sub>→0 である。したがって結合軌道は共有安定領域 TCZ<sup>shared</sup> へ収束する。</p>
+    <p><strong>注意（結合の双方向性は外せない——片側結合の最小反例）。</strong> 仮定 A5 の強結合条件は、各辺で双方向に正の結合を要請する。この双方向性を落とすと定理2は成立しない。最小反例：一次元・二主体で \(V_1=(x_1-a)^2\)、\(V_2=(x_2-b)^2\) (a≠b)、\(S_{12}=S_{21}=(x_1-x_2)^2\)、γ<sub>12</sub> > 0 だが γ<sub>21</sub>=0（主体2は主体1との不整合を自分のコストに含めない）。このとき主体2の最適制御は V₂ のみを下げて x₂→b。主体1は V₁+γ<sub>12</sub>S<sub>12</sub> を最小化して \(x_1 \to m := (a+\gamma_{12}b)/(1+\gamma_{12})\)。ゆえに \(S_{12} \to (m-b)^2 = (a-b)^2/(1+\gamma_{12})^2 > 0\) であり、S<sub>ij</sub>→0 は成立しない——「共有」の谷は形成されず、主体1だけが歩み寄る追跡平衡に終わる。複合 ℒ 自体は非増加でも、その停留集合が S=0 面に含まれないためである。LaSalle が S<sub>ij</sub>→0 を強制できるのは、強連結グラフの各辺が双方向に正で、最大不変集合上の停留が全ペアの整合を要求するときに限る。なお γ の非対称は一般には許容できるが、S 対称のとき実効結合は (γ<sub>ij</sub>+γ<sub>ji</sub>)/2 であり、これが全辺で正——すなわち双方向正値性——が本質条件である。仮定 A5 はこの点を明示している。</p>
+    <div class="figure">
+        <span class="figure-placeholder">[図：A.2 片側結合の最小反例]</span>
+        <div class="caption">A.2 片側結合の最小反例. 左（双方向 γ12, γ21 > 0）: 両主体が歩み寄り、S12→0 で共有TCZに合流する。右（γ21=0）: 主体2は自分の谷 b へ直行し、主体1は妥協点 m=(a+γ12 b)/(1+γ12) で止まる——残差 S12→(a-b)²/(1+γ12)² > 0 で共有TCZは成立しない。</div>
+    </div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>歩み寄りが片方だけなら、二人は同じ場所には立てない。あなたが一歩近づいても、相手が自分の谷に留まったままなら、ズレはその分だけ残り続ける。定理2の「共有の谷」は、お互いが相手とのズレをコストとして感じているとき——その双方向性——が作る。家族でも組織でも、片思いの調整は「追跡」で終わり、「共有」にはならない。
+    </div>
+
+    <h3 id="sec-25">A.3 定理3の証明</h3>
+    <p><strong>証明対象の定理式</strong></p>
+    <div class="math-block">\[ \pi_i = \arg \min_{u_i(t)} \mathbb{E}\left[ \int_0^T (V_i + \sum_j \gamma_{ij} S_{ij} + \eta_i A(x_i(t))) dt \right]; \quad A(x)=0 \Leftrightarrow \phi(x)=\operatorname{LUB}(W_1,\dots,W_N) \Rightarrow x^*(t) \to \operatorname{LUB}(W_1,\dots,W_N) \]</div>
+    <p><strong>厳密証明の数式骨格</strong></p>
+    <div class="math-block">\[ \mathcal{L}_A = \sum_i V_i + \sum_{i,j} \gamma_{ij} S_{ij} + \eta A(x); \quad A(x) \ge 0; \]</div>
+    <div class="math-block">\[ A(x)=0 \Leftrightarrow \phi(x) = \top = \operatorname{LUB}(W_1,\dots,W_N); \]</div>
+    <div class="math-block">\[ \dot{\mathcal{L}}_A \le -\alpha(\mathcal{L}_A - \theta_A); \quad S_{ij} \to 0, \quad A(x) \to 0; \quad \phi(x(t)) \to \top. \]</div>
+    <p><strong>変数・記号と式の読み方</strong></p>
+    <div class="table-wrapper">
+        <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody><tr><td>A(x)</td><td>抽象ポテンシャル。現在の認知状態が目標 LUB からどれだけ離れているかを測る。</td></tr></tbody></table>
+    </div>
+    <p>定理2の複合 Lyapunov 関数 ℒ に、抽象ポテンシャル A(x) を加える。A(x) は非負であり、A(x)=0 となるのは、抽象写像 φ(x) が目標 LUB に到達したとき、すなわち \(\phi(x)=\top=\operatorname{LUB}(W_1,\dots,W_N)\) のときに限るよう設計される。</p>
+    <p>\(\mathcal{L}_A(x,t)=\sum_i V_i + \sum_{i,j}\gamma_{ij} S_{ij} + \eta A(x)\) と置く。閉ループ軌道が \(\dot{\mathcal{L}}_A \le -\alpha(\mathcal{L}_A - \theta_A)\) を満たすなら、統一 Lyapunov 補題により、軌道は ℒ<sub>A</sub> の閾値集合へ近づく。</p>
+    <p>不変集合上では、非負の社会的不整合項が S<sub>ij</sub>→0 を要求し、非負の抽象項が A(x)→0 を要求する。A(x)→0 は設計条件により \(\phi(x)\to \operatorname{LUB}(W_1,\dots,W_N)\) と同値である。ゆえに、系は低次の交差ではなく、高次の最小上界へ収束する。</p>
+
+    <h3 id="sec-26">A.4 定理7の証明</h3>
+    <p><strong>証明対象</strong></p>
+    <div class="math-block">\[ \pi_G = \arg \min_{u(t)} \int_t^T V_G(x(\tau), \tau) d\tau, \quad G \notin TCZ_0, \quad G = \text{Self-set} \]</div>
+    <p>真の変容的ゴールを、現在TCZ 内ですでに安定化された状態から区別する。</p>
+    <p>\(G \in TCZ_0\) と仮定する。このとき G は現在の安定領域内にある。したがって、現在 TCZ を変換しなくても G へ接近できる。ゆえに G は現在 TCZ の変容を要求しない。それは改善、タスク、予定、好み、近未来目標ではありうるが、変容的ゴールではない。</p>
+    <p>真の変容的ゴールはTCZの変換を要求する。したがって、\(G \notin TCZ_0\) でなければならない。境界曖昧性を避けるには \(\operatorname{dist}(G,TCZ_0)>\varepsilon\) を要求する。さらにSelf設定可能性、自己整合的価値、未来終端条件として機能するとき制御汎関数を再構成しうる性質を加えることで、単なる空想ではなく未来原点となりうる真のゴールが定義される。</p>
+    <p><strong>以下、上の議論を形式的に完成させる。</strong></p>
+    <p><strong>定義 A.4.1（変容的ゴール）。</strong> 状態（または未来 TCZ 成分）G が変容的であるとは、現行の評価関数 V₀ を保ったままの最適閉ループ（定理1）のもとでは G の ε-近傍に到達できず（すなわち \(\liminf_{t\to\infty} \operatorname{dist}(x(t), G) \ge \varepsilon\)）、かつ Self 演算子 s<sub>Self</sub> による評価構造の置換 \(V_0 \to V_G\) の後には、対応する最適閉ループのもとで \(\operatorname{dist}(x(t), G) \to 0\) が成り立つことをいう。</p>
+    <p><strong>ステップ1（外部性の必要性）。</strong> 対偶を示す。\(G \in TCZ_0\)、または \(\operatorname{dist}(G, TCZ_0)=0\) と仮定する。仮定 A1～A4 のもとで定理1が適用でき、現行閉ループに沿って \(\operatorname{dist}(x(t), \Omega_{\theta}) \to 0\) である。Ω<sub>θ</sub> = TCZ₀ は前方不変（付録 A.0・Nagumo の条件）であるから、軌道は TCZ₀ に到達後そこに留まり、G の任意の近傍は評価構造の変更なしに（G ∈ TCZ₀ の場合）、ないし境界極限として（dist(G,TCZ₀)=0 の場合）到達可能となる。これは定義 A.4.1 の第一条件に反する。ゆえに G が変容的であるためには \(G \notin TCZ_0\) が必要であり、さらに一様分離 \(\operatorname{dist}(G, TCZ_0) \ge \varepsilon\) が必要である。</p>
+    <p><strong>ステップ2（残余条件の必要性）。</strong> Self 設定可能性 \(s_{\text{Self}}(TCZ_0)=TCZ_G\) がなければ、置換後の評価構造 V<sub>G</sub> が定義されず、定義 A.4.1 の第二条件が意味を持たない。自己整合的正価値 \(C_{\text{Self}}(G)>0\) がなければ、V<sub>G</sub> を A2 の意味での評価関数（G を最小集合とする proper な C¹ 関数）として整合的に構成できない。制御汎関数の再構成可能性がなければ、G は定理8 の終端条件として作用できず、置換後の閉ループが定義されない。ゆえに三条件はいずれも必要である。</p>
+    <p><strong>ステップ3（十分性）。</strong> 逆に、G が外部性・分離性・Self 設定可能性・自己整合的正価値・再構成可能性を満たすとする。自己整合性により、G を最小集合とし A2 の正則性を満たす評価関数 V<sub>G</sub> が取れる。これを定理8 の終端条件 \(\lambda d(x,G)^2\)（仮定 A7）として設定すれば、付録 A.5 の検証補題 A.5.1 により、置換後の最適フィードバックのもとで価値関数は降下し、散逸性（A4 の置換後版）のもとで \(\operatorname{dist}(x(t), G) \to 0\) が成り立つ。一方、外部性と分離性により、置換前の閉ループでは \(\liminf_{t\to\infty} \operatorname{dist}(x(t), G) \ge \varepsilon\) である（ステップ1）。よって G は定義 A.4.1 の意味で変容的である。</p>
+    <p><strong>結論。</strong> 以上より、外部性 \(G \notin TCZ_0\)（分離性 \(\operatorname{dist}(G,TCZ_0) \ge \varepsilon\) を含む）・Self 設定可能性・自己整合的正価値・制御汎関数の再構成可能性は、変容的ゴールの特徴づけ（必要かつ十分な条件）である。■</p>
+
+    <h3 id="sec-27">A.5 定理8の証明</h3>
+    <p><strong>証明対象</strong></p>
+    <div class="math-block">\[ \pi_c = \arg \min_{u(t)} J_G[u] \Leftrightarrow -\partial/\partial t W_G = \min_u [V_0 + \nabla W_G \cdot f] \]</div>
+    <p>未来終端条件を加えることで現在制御が未来ゴールに依存し、過去の意味がゴール基準になることを示す。</p>
+    <p>G を真のゴールとし、</p>
+    <div class="math-block">\[ J_G[u] = \int_t^T V_0(x(\tau), \tau) d\tau + \lambda d(x(T), G)^2 \]</div>
+    <div class="note">
+        <strong>数式が苦手な読者へ：</strong>これは定理8の中心コストである。未来ゴール G を終端条件として組み込むことで、現在の Ego 制御は未来側から再構成される。
+    </div>
+    <p>を定義する。最適制御は \(u^*(t;G)=\arg \min J_G[u]\) である。終端項は G を明示的に含む。到達可能終端状態上でこの項が非退化であるなら、G を変更すると最小化解も変わる。したがって現在の制御方策は未来ゴールに依存する。</p>
+    <p>過去事象 p の解釈を I(p/G) とする。現在のコミットメントと制御方策が G によって添字づけられるなら、過去は G が誘導する物語構造と価値構造の中で解釈される。したがって認知的順序は \(G \to u^*(t;G) \to I(p/G)\) である。これは未来から現在、さらに過去へ流れる認知時間である。</p>
+    <p><strong>以下、同値性の両方向と G 依存性を形式的に完成させる。</strong> 証明は三段からなる：（i）動的計画原理から HJB 方程式を導く（最適性 ⇒ HJB）、（ii）検証補題により HJB 方程式の解が価値関数と最適フィードバックを与えることを示す（HJB ⇒ 最適性）、（iii）終端項の非退化性（仮定 A7）から現在制御の G 依存性を導く。</p>
+    <p><strong>ステップ（i）：動的計画原理 ⇒ HJB。</strong> 価値関数を \(W_G(x,t) = \inf_{u(\cdot)} J_G[u]\)（初期条件 x(t)=x）と定義する。任意の h∈(0,T−t) に対し、コストの加法性と許容制御の連結可能性（仮定 A1）から動的計画原理</p>
+    <div class="math-block">\[ W_G(x,t) = \inf_{u(\cdot)} \left\{ \int_t^{t+h} V_0(x(\tau),\tau) d\tau + W_G(x(t+h), t+h) \right\} \]</div>
+    <p>が成り立つ。仮定 A7 により W<sub>G</sub> は C¹ であるから、右辺を h について一次展開し、h→0+ の極限を取れば</p>
+    <div class="math-block">\[ -\partial/\partial t W_G = \min_{u \in U} \{ V_0(x,t) + \nabla W_G(x,t) \cdot f(x,u,t) \} \]</div>
+    <p>を得る。終端条件は定義より \(W_G(x,T)=\lambda d(x,G)^2\) である。</p>
+    <p><strong>ステップ（ii）：検証補題。</strong></p>
+    <div class="theorem-box">
+        <div class="theorem-label">補題 A.5.1（検証補題）</div>
+        <p><strong>主張。</strong> \(W \in C^1(X\times[t_0,T])\) が HJB 方程式 \(-\partial/\partial t W = \min_{u\in U}[V_0 + \nabla W \cdot f]\) と終端条件 \(W(x,T)=\lambda d(x,G)^2\) を満たし、\(\pi_c(x,t) \in \arg \min_{u\in U}[V_0 + \nabla W \cdot f]\) が可測選択（仮定 A3）であって対応する閉ループ解が存在する（仮定 A1）とする。このとき W は価値関数に一致し（W = W<sub>G</sub>）、π<sub>c</sub> は最適である。</p>
+        <p><strong>証明。</strong> 任意の許容制御 u(·) とその軌道 x(·) を取る。HJB 方程式は、各点 (x,t) と各 u∈U に対して</p>
+        <div class="math-block">\[ \partial/\partial t W(x,t) + \nabla W(x,t) \cdot f(x,u,t) + V_0(x,t) \ge 0 \]</div>
+        <p>を意味する（min の定義による）。左辺の第一・第二項は合成関数 \(t \mapsto W(x(t),t)\) の全微分であるから、区間 [t₀,T] 上で積分して</p>
+        <div class="math-block">\[ W(x(T), T) - W(x(t_0), t_0) + \int_{t_0}^{T} V_0(x(\tau),\tau) d\tau \ge 0 \]</div>
+        <p>を得る。終端条件を代入すれば \(J_G[u] = \int_{t_0}^{T} V_0 d\tau + \lambda d(x(T),G)^2 \ge W(x(t_0),t_0)\)、すなわち W は任意の許容制御のコストの下界である。u = π<sub>c</sub> のときは HJB の min が各点で達成されて上の不等式が等号で成り立ち、\(J_G[\pi_c] = W(x(t_0),t_0)\) となる。ゆえに W = W<sub>G</sub> かつ π<sub>c</sub> は最適である。■（補題）</p>
+    </div>
+    <p><strong>ステップ (iii) : G 依存性。</strong> 仮定 A7 の非退化性により、到達可能終端集合 R(T) 上で写像 \(G \mapsto d(\cdot,G)^2|_{R(T)}\) は単射である。したがって \(G \ne G'\) ならば終端罰関数が R(T) 上で相異なり、価値関数の族 {W<sub>G</sub>} は G を分離する (\(W_G \ne W_{G'}\))。ゆえに最適フィードバック \(\pi_c(x,t;G) = \arg\min_u \{ V_0 + \nabla W_G \cdot f \}\) は G に依存する。</p>
+    <p><strong>非予見性（因果的整合性）。</strong> π<sub>c</sub>(x,t;G) は現在の状態と時刻 (x,t)（および設定済みの G）のみの関数であり、未来の状態値には依存しない非予見的フィードバック則である。未来は、後ろ向きに解かれた HJB 方程式を通じて現在の量 W<sub>G</sub>(x,t) に集約されて作用する。これが「未来ゴールが現在制御を決定する」の厳密な意味であり、因果律との整合は本論文末尾の疑問3でも独立に検討される。</p>
+    <p>以上により、\(\pi_c = \arg\min_{u(t)} J_G[u] \Leftrightarrow -\partial/\partial t W_G = \min_u [V_0 + \nabla W_G \cdot f]\) の両方向、現在制御の G 依存性、および認知的順序 \(G \to \pi_c(\cdot,\cdot;G) \to I(p|G)\) が確立された。■</p>
+
+    <h3 id="sec-28">A.6 定理10の証明</h3>
+    <p><strong>証明対象</strong></p>
+    <div class="math-block">\[ \pi_c^L = \arg \min_{u(t)} \int \tau_L dt \Rightarrow \tau_L(t) \le \tau_L(0) e^{-c_L t}, \quad \tau_L(x) = d_L(x, G_L) \]</div>
+    <p>未来原点認知時間を単一ゴールから各 LUB-TCZ へ一般化する。</p>
+    <p>宇宙を \((\mathcal{U}, \leq)\) としてモデル化する。最低抽象度射影は物理時空 \(\pi_{\perp}(\mathcal{U}) = \mathbb{R}^3 \times \mathbb{R}_{\text{phys}}\) である。したがって物理時間は最低抽象度層の座標である。より高い認知抽象では、各 LUB L について \(\tau_L(x)=d_L(x,G_L)\) を定義する。もし \(d\tau_L/dt \le -c_L \tau_L\) なら、比較定理により \(\tau_L(t) \le \tau_L(0) e^{-c_L t}\) である。したがって \(\tau_L \to 0\) かつ \(x(t)\to G_L\) である。</p>
+    <p>よって物理時間は最低抽象度射影の継起座標であり、認知時間は各 LUB-TCZ 内の未来原点意味収束座標である。実効的方向は反対である。物理記述は過去から未来へ向かい、認知制御は未来から現在、そして過去の意味へ向かう。</p>
+    <p><strong>以下、降下条件の導出と非平滑性の処理を形式的に完成させる。</strong></p>
+    <p><strong>正則性の注意。</strong> 距離関数 d<sub>L</sub>(·, G<sub>L</sub>) は一般に連続微分可能ではないが、仮定 A8 により 1-Lipschitz である。したがって \(t \mapsto \tau_L(x(t))\) は（仮定 A1 の閉ループ解に沿って）局所 Lipschitz、ゆえに絶対連続であり、ほとんど至るところ微分可能である。以下の降下は上 Dini 微分 \(D^+\tau_L(t) = \limsup_{h\to0+} [\tau_L(x(t+h)) - \tau_L(x(t))]/h\) で述べる。</p>
+    <div class="theorem-box">
+        <div class="theorem-label">補題 A.6.1 (Dini 型比較補題)</div>
+        <p><strong>主張。</strong> y : [0,∞) → [0,∞) が絶対連続で、ほとんど至るところ \(D^+ y(t) \le -c\, y(t)\)（c>0）を満たすなら、\(y(t) \le y(0)e^{-ct}\) である。</p>
+        <p><strong>証明。</strong> \(v(t)=y(t)e^{ct}\) とおく。v は絶対連続で、ほとんど至るところ \(dv/dt = (dy/dt + c y)e^{ct} \le 0\) である。絶対連続関数はその導関数の Lebesgue 積分で表されるから、\(v(t)\le v(0)\)、すなわち \(y(t)\le y(0)e^{-ct}\) を得る。∎（補題）</p>
+    </div>
+    <p><strong>降下条件の導出。</strong> 層 L の最適方策 \(\pi_c^L = \arg\min_{u(t)} \int \tau_L dt\) に対し、付録 A.0 の補足とまったく同じ論法を、被積分関数 V₀ を τ<sub>L</sub> に置き換えて適用する。すなわち、層別価値関数 \(J_L^*(x,t)=\inf_u \int_t^T \tau_L(x(\tau)) d\tau\) は HJB 方程式を満たし、最適閉ループに沿って \(dJ_L^*/dt = -\tau_L \le 0\) である。仮定 A8 の層別散逸性は、この非増加性を集合 {τ<sub>L</sub> > 0} 上の率つき降下 \(D^+\tau_L \le -c_L \tau_L\) に強める。A4 と同じく、これは最適性のみからは従わない構造的仮定であり、その力学的意味は「各抽象階層において Ego 制御が意味距離を実効的に縮める」である。</p>
+    <p><strong>収束。</strong> 補題 A.6.1 を \(y(t)=\tau_L(x(t))\) に適用して \(\tau_L(x(t)) \le \tau_L(x(0)) e^{-c_L t} \to 0\) を得る。d<sub>L</sub> の距離性より \(x(t) \to G_L\)（d<sub>L</sub> 位相の意味で）。各 LUB 階層 L についてこの議論は独立に成り立ち、層間の整合性は射影 π⊥ が包摂順序を保つことから従う：最下層の物理記述（物理時間の向き）は上位層の収束によって変更されない。∎</p>
+
+    <h3 id="sec-29">A.7 数式を飛ばした読者向けの一ページ証明</h3>
+    <p>人は TCZ へ戻る。真のゴールは現在の TCZ の中にはない。Self がそのゴールを設定すると、Ego の制御問題が変わる。現在の行動は、未来ゴールへ近づくかどうかで評価される。したがって現在の行動は未来から選ばれる。現在の行動が変わると、過去の意味も変わる。さらに高い抽象度では、各 LUB-TCZ がそれぞれ未来原点の時間軸を持つ。したがって認知時間は未来から現在へ、そして過去へ流れる。</p>
+
+    <h3 id="sec-30">A.8 定理一覧</h3>
+    <p>次の表は、本最小論文で用いる定理連鎖をまとめたものである。定理番号は完全な認知宇宙時間理論体系の番号を保持するが、本論文の導出に必要なのは定理1・2・3・7・8・10である。</p>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>定理</th><th>名称</th><th>中心式</th><th>意味</th></tr></thead>
+            <tbody>
+                <tr><td>定理 1</td><td>苦米地主定理<br>個人TCZ収束定理</td><td>\(\pi_c = \arg\min_{u(t)} \int_0^T V dt \Rightarrow x^*(t)\to TCZ(x_0)\)</td><td>基礎定理。Self/Ego 制御は個人の安定領域へ収束する。</td></tr>
+                <tr><td>定理 2</td><td>苦米地Shared-TCZ収束定理</td><td>\(\pi_i = \arg\min_{u_i(t)} \int_0^T (V_i + \sum_j \gamma_{ij} S_{ij}) dt \Rightarrow x^*(t)\to TCZ^{\text{shared}}\)</td><td>結合した主体群は共有安定領域へ収束する。</td></tr>
+                <tr><td>定理 3</td><td>苦米地LUB抽象定理</td><td>\(\pi_i = \arg\min_{u_i(t)} \mathbb{E}\int_0^T (V_i + \sum_j \gamma_{ij} S_{ij} + \eta_i A) dt,\; A=0 \Leftrightarrow \phi=\operatorname{LUB}\)</td><td>共有安定性は高次抽象へ引き上げられる。</td></tr>
+                <tr><td>定理 7</td><td>苦米地真のゴール定理</td><td>\(\pi_G = \arg\min_{u(t)} \int_t^T V_G d\tau,\; G\notin TCZ_0,\; G=\text{Self-set}\)</td><td>真のゴールは現在TCZの外側にある。</td></tr>
+                <tr><td>定理 8</td><td>苦米地未来原点認知時間定理</td><td>\(\pi_c = \arg\min_{u(t)} J_G \Leftrightarrow -\partial/\partial t W_G = \min_u [V_0 + \nabla W_G \cdot f]\)</td><td>未来ゴールが現在制御と過去の意味を再構成する。</td></tr>
+                <tr><td>定理 10</td><td>苦米地認知宇宙定理</td><td>\(\tau_L(x)=d_L(x,G_L),\; d\tau_L/dt \le -c_L \tau_L \Rightarrow \tau_L \to 0\)</td><td>各LUB階層が未来原点時間軸を持つ。物理時間と認知時間は反対方向。</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========== 数学的基礎 ========== -->
+    <h2 id="sec-31">数学的基礎：数理的厳密性に関する疑問とその解決</h2>
+    <p>本節は、本最小6定理体系——定理1（個人TCZ収束）・定理2（共有TCZ収束）・定理3（LUB収束）・定理7（真のゴール）・定理8（未来原点認知時間）・定理10（認知宇宙）——について、制御理論および応用数学の観点から生じうる数理的厳密性の疑問とその解決を整理したものである。以下の3つの疑問は、親理論である認知宇宙時間理論において同様に検討された厳密性の疑問のうち、これら6定理に関わるものである。各疑問について、元の定式化・正確な懸念・厳密な解決を述べる。</p>
+    <p>本節で示す各解決は、本論文では単なる注記ではなく本文の形式構造として実装されている：疑問1の散逸性は仮定 A4 として明示され（付録 A.0 で正当化）、疑問2の確率空間は仮定 A6 として定義され、疑問3の因果的整合性は付録 A.5 の検証補題 A.5.1（非予見的フィードバック則）として証明されている。</p>
+
+    <h4>疑問1 — Lyapunov 降下のギャップ：∫Vdt の最小化が V の減少を保証するか？</h4>
+    <p><strong>疑問点（重要）</strong><br>
+    「π<sub>c</sub> が ∫Vdt を最小化する ⇒ x*(t) → TCZ」という主張は自明でない接続を前提とする。最適制御方策 π<sub>c</sub> は V の時間積分を最小化するが、これは V(x*(t),t) が軌道上で単調に減少することを自動的には意味しない。最適軌道は長期的なコストを下げるために一時的に V が上昇することを許容しうる。Lyapunov 論証（V が軌道上で減少する）は最適性だけからは従わない。</p>
+    <p><strong>解決</strong><br>
+    厳密な接続は Hamilton-Jacobi-Bellman（HJB）方程式を通じて確立される。価値関数 \(J^*(x,t) = \inf_u \mathbb{E}\int_t^T V d\tau\) は、標準的な正則条件のもとで HJB 方程式 \(-\partial/\partial t J^* = \min_u (V + \nabla J^* \cdot f(x,u,t))\) を満たす。最適閉ループに沿って： \(dJ^*/dt = -V(x^*,t) \le 0\)。したがって V そのものではなく J* が Lyapunov 関数として機能する。定理はΦとして J* を用い、Lyapunov 降下条件 \(d\Phi/dt \le -\alpha(\Phi-\theta)\) は付録に述べる散逸性仮定から従う。この散逸性仮定は最適性の帰結ではなく、認知システムの追加的な構造的要件である。それは「Ego の制御が積分平均だけでなく軌道に沿って一貫して低い評価コストへ向かって舵を取る」という命題の数学的表現である。</p>
+
+    <h4>疑問2 — 定理3のみに現れる確率的期待値 E</h4>
+    <p><strong>疑問点</strong><br>
+    定理3は制御目標に期待値演算子 E（\(\mathbb{E}\int_0^T[...]dt\)）を導入するが、定理1・2・7・8・10は決定論的積分を用いる。この期待値を規定する確率空間が定義されていない。</p>
+    <p><strong>解決</strong><br>
+    定理3の期待値は、包摂束における LUB 位置についての不確実性から生じる。主体が他の主体の認知世界位置や束内の目標 LUB の場所を完全には知らない場合、制御目標は確率的となる。確率測度 Pr は束上の (W₁,…,W<sub>N</sub>) に関する主体の認識論的不確実性の上に定義される。束位置が完全に既知の特殊ケース（不確実性なし）では E は恒等演算子に帰着し、定理3は抽象度項が加わった決定論的形式の定理2に帰着する。定理1・2・7・8・10は決定論的設定を暗黙に仮定しているが、証明構造を変えることなく、一般性のためにすべてに E を付与できる。付録の証明は決定論的な場合を確立しており、そこから確率的一般化は、f(x,u,t) および A(x) に関する適切な可測性条件のもとで標準的な議論により従う。</p>
+
+    <h4>疑問3 — 定理8：未来終端条件と因果性 — 未来ゴールが現在制御を決めることは因果律に反しないか？</h4>
+    <p><strong>疑問点</strong><br>
+    定理8では、未来ゴール G が終端条件として価値関数 W<sub>G</sub> を定め、現在の最適制御方策 \(\pi_c = \arg\min J_G\) が未来から決まるように見える。これは「未来が現在を決める」ように見え、物理的因果律に反するのではないか。</p>
+    <p><strong>解決</strong><br>
+    これは因果律違反ではなく、最適制御理論の標準的構造である。HJB 方程式 \(-\partial/\partial t W_G = \min_u [V_0 + \nabla W_G \cdot f]\)（終端条件 \(W_G(x,T)=\lambda d(x,G)^2\)）は時間について後ろ向きに解かれる。価値関数 W<sub>G</sub>(x,t) は現時刻 t の状態 x に対して定義される現在の量であり、未来の終端条件を織り込んだ現在の最適性の指標である。物理的には、エージェントは未来の実際の状態を知るのではなく、Self が現在設定したゴール G（すなわち現在の情報）に基づいて現在の制御を選ぶ。したがって「未来原点」とは、認知的意味論における時間の向き（ゴールが現在と過去に意味を与える向き）であって、物理的因果の逆転ではない。数学的には、π<sub>c</sub> は現時刻の状態 x(t) のみに依存するフィードバック則であり、可測性・非予見性（non-anticipativity）を満たす。ゆえに定理8は物理的因果律と整合し、認知時間の未来原点性は意味論的順序として厳密に定義される。</p>
+
+    <h4>定理の健全性まとめ</h4>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>定理</th><th>発見された疑問点</th><th>解決後の状態</th></tr></thead>
+            <tbody>
+                <tr><td>T1</td><td>HJB-Lyapunov ギャップ</td><td>✓ 解決：散逸性仮定を明示</td></tr>
+                <tr><td>T2</td><td>重大な問題なし</td><td>✓ 強結合条件のもとで健全</td></tr>
+                <tr><td>T3</td><td>E の確率空間が未定義</td><td>✓ 解決：束位置に関する認識論的不確実性</td></tr>
+                <tr><td>T7</td><td>重大な問題なし</td><td>✓ ゴール外部性・Self 設定・自己整合性のもとで健全</td></tr>
+                <tr><td>T8</td><td>未来終端条件と因果性</td><td>✓ 解決：HJB 後ろ向き求解・非予見的フィードバック則</td></tr>
+                <tr><td>T10</td><td>重大な問題なし</td><td>✓ 各 LUB 階層の Lyapunov 降下のもとで健全</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>本最小6定理体系の論理構造は健全である。定理間に循環依存は存在しない：T1 → T2 → T3（結合項を順次追加）；定理7は真のゴールが現在 TCZ の外側にあることを確立し；定理8は未来ゴールが終端条件として現在制御と過去の意味を再構成することを確立し；定理10は各抽象階層が固有の未来原点時間軸を持つことを確立する。各定理は先行定理の出力を入力または構造的仮定として用い、逆方向の依存を持たない。</p>
+
+    <!-- ========== 参考文献 ========== -->
+    <h2 id="sec-32">参考文献</h2>
+    <ul style="list-style:none; padding-left:0;">
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">Bellman, R. (1957). <em>Dynamic Programming</em>. Princeton University Press.</li>
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">LaSalle, J. P. (1976). <em>The Stability of Dynamical Systems</em>. SIAM.</li>
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">Lyapunov, A. M. (1892/1992). <em>The General Problem of the Stability of Motion</em>. Taylor &amp; Francis.</li>
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">苦米地英人（2025）『オーセンティック・コーチング2026 ～本物のコーチング～』開拓社、2025年11月24日。ISBN-10: 4758970297；ISBN-13: 978-4758970297。</li>
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">Tomabechi, H. (2026a). A Unified Theory of Latent Potentials: Homeostasis and Cognitive Warfare — Toward a Mathematical Foundation of Cognitive Control in Physical, Social, and AI Systems. National Defense University Lecture Paper, April 4, 2026, public revised edition. Available at: <a href="https://tomabechi.jp/TomabechiNDUpaperENpublic.pdf">https://tomabechi.jp/TomabechiNDUpaperENpublic.pdf</a></li>
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">Tomabechi, H. (2026b). “Cognitive Warfare as Control of Complex Cognitive Potential Landscapes: A Lyapunov-Based Framework for Stability, Abstraction, Presence, and Peace-Oriented Cognitive Operations.” In <em>Complexity and Security: Theorizing Within and Beyond Borders</em>. Routledge, in press.</li>
+        <li style="margin-bottom:0.5rem; padding-left:1.2rem; text-indent:-1.2rem;">苦米地英人（2026c）「認知潜在ポテンシャル理論」Cognitive Research Laboratories, 2026年5月。 Cognitive Latent Potential Theory.</li>
+    </ul>
+
+    <div class="footer-meta">
+        Cognitive Research Laboratories &bull; 苦米地未来原点認知時間理論（6定理版）
+    </div>
+
+</div><!-- /container -->
+</body>
+</html>
